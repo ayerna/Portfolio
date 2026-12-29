@@ -15,7 +15,17 @@
 
   var PORTFOLIO_DATA = {
     availability: { status: "open", label: "Open to internships and entry-level roles" },
-    resume: { path: "resume.pdf", available: false },
+    resume: {
+      available: true,
+      roles: [
+        { label: "Software Engineering", path: "resumes/Gladwin_Benjamin_Software_Engineering.pdf", blurb: "General software roles: backend services, full-stack products, tested code." },
+        { label: "AI / ML Engineering", path: "resumes/Gladwin_Benjamin_AI_ML_Engineering.pdf", blurb: "LLM agents with guardrails, industrial diagnostics, explainable ML." },
+        { label: "Full-Stack Development", path: "resumes/Gladwin_Benjamin_Full_Stack_Development.pdf", blurb: "React and Next.js frontends, FastAPI services, deployed products." },
+        { label: "Cloud and DevOps", path: "resumes/Gladwin_Benjamin_Cloud_DevOps.pdf", blurb: "AWS certifications, CI/CD pipelines, containers, observability." },
+        { label: "Data Analytics and Process Mining", path: "resumes/Gladwin_Benjamin_Data_Analytics.pdf", blurb: "Celonis process mining, Python and SQL data work at scale." },
+        { label: "SAP and Enterprise Systems", path: "resumes/Gladwin_Benjamin_SAP_Enterprise.pdf", blurb: "ABAP Cloud and SAP Generative AI certifications, S/4HANA coursework." }
+      ]
+    },
     profile: {
       name: "Gladwin Benjamin",
       email: "gb5608@srmist.edu.in",
@@ -61,7 +71,7 @@
         ["React", "Component-based user interfaces.", ["Incident Triage Agent with Human Approval", "SkillBridge"]],
         ["Next.js", "Full-stack React framework with routing and server features.", ["SkillBridge"]],
         ["Three.js", "3D graphics in the browser with WebGL.", ["Rooftops Between"]],
-        ["Streamlit", "Fast data and ML demo apps in Python.", ["Diabetes Risk Predictor", "KYC Document Verification using Vision Language Models"]]
+        ["Streamlit", "Fast data and ML demo apps in Python.", ["Diabetes Risk Predictor"]]
       ]},
       { category: "Backend", items: [
         ["Node.js", "JavaScript runtime for APIs and services.", ["SkillBridge"]],
@@ -421,17 +431,34 @@
   function openResume() {
     var r = PORTFOLIO_DATA.resume;
     var body = $("#resumeBody"), actions = $("#resumeActions");
-    if (r.available) {
-      body.innerHTML = '<iframe class="resume-frame" src="' + esc(r.path) + '" title="Resume preview"></iframe>';
-      actions.innerHTML =
-        '<a class="btn btn-primary" href="' + esc(r.path) + '" download>Download resume</a>' +
-        '<a class="btn btn-ghost" href="' + esc(r.path) + '" target="_blank" rel="noreferrer">Open in new tab</a>';
+    if (r.available && r.roles && r.roles.length) {
+      body.innerHTML =
+        '<p style="margin-top:0">Pick the version that fits the role. Each is one page, tailored to that area.</p>' +
+        '<div class="resume-roles" role="group" aria-label="Resume by role">' +
+        r.roles.map(function (role, i) {
+          return '<button type="button" class="chip" data-role="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(role.label) + "</button>";
+        }).join("") + "</div>" +
+        '<p class="small" id="resumeBlurb"></p>' +
+        '<iframe class="resume-frame" id="resumeFrame" title="Resume preview"></iframe>';
+      function selectRole(i) {
+        var role = r.roles[i];
+        $$(".resume-roles .chip", body).forEach(function (c, ci) {
+          c.setAttribute("aria-pressed", ci === i ? "true" : "false");
+        });
+        $("#resumeBlurb").textContent = role.blurb;
+        $("#resumeFrame").src = role.path;
+        actions.innerHTML =
+          '<a class="btn btn-primary" href="' + esc(role.path) + '" download>Download ' + esc(role.label) + ' resume</a>' +
+          '<a class="btn btn-ghost" href="' + esc(role.path) + '" target="_blank" rel="noreferrer">Open in new tab</a>';
+      }
+      $$(".resume-roles .chip", body).forEach(function (c) {
+        c.addEventListener("click", function () { selectRole(Number(c.getAttribute("data-role"))); });
+      });
+      selectRole(0);
     } else {
-      body.innerHTML = "<p>The resume file is not uploaded to this site yet. Email Gladwin and he will send the latest version, tailored to the role.</p>" +
-        '<p class="small">Site owner: add <b>resume.pdf</b> next to index.html and set <b>resume.available = true</b> in enhancements.js to enable preview and download here.</p>';
+      body.innerHTML = "<p>The resume file is not uploaded to this site yet. Email Gladwin and he will send the latest version, tailored to the role.</p>";
       actions.innerHTML =
-        '<a class="btn btn-primary" href="mailto:' + PORTFOLIO_DATA.profile.email + '?subject=Resume%20request">Request resume by email</a>' +
-        '<span class="btn btn-ghost" aria-disabled="true">Download (not uploaded yet)</span>';
+        '<a class="btn btn-primary" href="mailto:' + PORTFOLIO_DATA.profile.email + '?subject=Resume%20request">Request resume by email</a>';
     }
     openOverlay("resumeOverlay");
   }
@@ -584,7 +611,7 @@
     },
     resume: function () {
       openResume();
-      return PORTFOLIO_DATA.resume.available ? "Opening resume preview..." :
+      return PORTFOLIO_DATA.resume.available ? "Opening resume panel: six role-specific versions to preview and download." :
         "Resume file is not uploaded to this site yet. Opening the resume panel with an email request option.";
     },
     theme: function () {
@@ -782,7 +809,7 @@
       } },
     { keys: ["resume", "cv", "download"], answer: function () {
         return PORTFOLIO_DATA.resume.available
-          ? 'You can preview or download it from the resume panel. <a href="#" data-assist-resume>Open resume</a>.'
+          ? 'There are six role-specific versions (software, AI/ML, full-stack, cloud, data, SAP). <a href="#" data-assist-resume>Open the resume panel</a> to preview and download.'
           : 'The resume file is not uploaded to this site yet. <a href="#" data-assist-resume>Open the resume panel</a> to request the latest version by email.';
       } },
     { keys: ["achievement", "award", "rank", "flipkart", "jam"], answer: function () {

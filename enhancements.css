@@ -283,3 +283,5 @@ html[data-theme="light"] .assist-form button{border-color:#161616}
   .theme-btn,.palette-btn{font-size:.78rem;padding:.4rem .55rem}
   .nav-actions{gap:.35rem}
 }
+
+.resume-roles{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}

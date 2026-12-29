@@ -9,8 +9,10 @@ Deployed on Vercel from this repo.
 All editable data lives in `PORTFOLIO_DATA` at the top of `enhancements.js`:
 
 - **Availability pill**: edit `availability.label` (and `status: "unavailable"` for a red dot).
-- **Resume**: add `resume.pdf` next to `index.html`, then set `resume.available = true`.
-  Preview, download, and open-in-new-tab switch on automatically.
+- **Resumes**: six role-tailored PDFs live in `resumes/` (Software Engineering,
+  AI/ML, Full-Stack, Cloud/DevOps, Data Analytics, SAP), listed in
+  `resume.roles`. `resume.pdf` at the root is the Software Engineering default.
+  Rebuild them with `build_resumes.py` (needs reportlab).
 - **GitHub dashboard**: edit the `repos` array. The contribution calendar is
   sample layout data (seeded pattern), clearly labelled on the page — it is not
   live GitHub activity and there is no GitHub API call.
