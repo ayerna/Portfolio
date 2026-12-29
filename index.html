@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
+<script>(function(){try{var t=localStorage.getItem("gb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Gladwin Benjamin, final-year B.Tech Computer Science student at SRMIST. AI engineering, full-stack development, cloud, and process mining. Incident Triage Agent, Renault hybrid LLM diagnostics, SkillBridge, and WoodCorp Celonis." />
 <meta property="og:title" content="Gladwin Benjamin | Portfolio" />
@@ -623,7 +625,8 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   var toggle=document.getElementById("themeToggle");
   var saved=null;
   try{saved=localStorage.getItem("gb-theme");}catch(e){}
-  if(saved==="light"||saved==="dark"){root.setAttribute("data-theme",saved);}
+  if(saved==="light"||saved==="dark"){root.setAttribute("data-theme",saved);}else{root.setAttribute("data-theme",(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");}
+  if(window.matchMedia){window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){var cur=null;try{cur=localStorage.getItem("gb-theme");}catch(e){}if(cur!=="light"&&cur!=="dark"){root.setAttribute("data-theme",ev.matches?"dark":"light");label();}});}
   function label(){toggle.textContent=root.getAttribute("data-theme")==="dark"?"Light mode":"Dark mode";}
   label();
   toggle.addEventListener("click",function(){
