@@ -8,6 +8,7 @@
 <meta property="og:description" content="Software, cloud, and AI engineering. Final-year B.Tech CSE (Software Engineering) at SRMIST, CGPA 9.27." />
 <meta property="og:image" content="https://portfoliogladwin.vercel.app/gladwin-portrait.jpg" />
 <title>Gladwin Benjamin | Software, Cloud, and AI Engineering</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd60a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' text-anchor='middle' fill='%23161616'%3EGB%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -167,8 +168,10 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   .hero{padding-top:3rem}
 }
 </style>
+<link rel="stylesheet" href="enhancements.css" />
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <a class="skip" href="#work">Skip to projects</a>
 <header class="site">
   <div class="container">
@@ -179,9 +182,11 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="#terminal">Terminal</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
+        <button class="palette-btn" type="button" data-open-palette aria-label="Open command palette"><span class="palette-label">Search</span><kbd>Ctrl K</kbd></button>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">Light mode</button>
         <a class="btn btn-primary btn-sm" href="https://github.com/ayerna" target="_blank" rel="noreferrer">GitHub</a>
       </div>
@@ -206,7 +211,8 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
           <a class="btn btn-primary" href="#work">See my work</a>
           <a class="btn btn-ghost" href="mailto:gb5608@srmist.edu.in">gb5608@srmist.edu.in</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/gladwinbenjamin/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
+          <button class="btn btn-ghost" id="copyEmail" type="button" data-tooltip="Copy email address">Copy email</button>
+          <button class="btn btn-ghost" type="button" data-open-resume>Resume</button>
         </div>
       </div>
       <ul class="stats" aria-label="Highlights">
@@ -429,6 +435,102 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
     </div>
   </section>
 
+
+  <section id="terminal" aria-label="Interactive terminal">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Interactive</p>
+          <h2>Explore this portfolio from a terminal.</h2>
+          <p>Real commands, local data, no server. Try <b>help</b>, <b>projects</b>, or <b>open skillbridge</b>. Press <b>Ctrl K</b> anywhere for the command palette.</p>
+        </div>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dot" style="background:#ff5f57"></span>
+          <span class="term-dot" style="background:#febc2e"></span>
+          <span class="term-dot" style="background:#28c840"></span>
+          <span class="term-title">gladwin@portfolio: ~</span>
+        </div>
+        <div class="term-body" id="termBody" role="log" aria-label="Terminal output"></div>
+        <div class="term-input-row">
+          <label class="prompt" for="termInput">gladwin@portfolio:~$</label>
+          <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help and press Enter" aria-label="Terminal command input" />
+          <span class="term-caret" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="term-suggest reveal" aria-label="Suggested commands">
+        <button class="chip" type="button">help</button>
+        <button class="chip" type="button">about</button>
+        <button class="chip" type="button">projects</button>
+        <button class="chip" type="button">skills</button>
+        <button class="chip" type="button">certifications</button>
+        <button class="chip" type="button">contact</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="github" aria-label="GitHub dashboard">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">GitHub</p>
+          <h2>Developer dashboard.</h2>
+          <p>Manually maintained from the repositories linked on this page. Not live, not synced with the GitHub API.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/ayerna" target="_blank" rel="noreferrer">github.com/ayerna</a>
+      </div>
+      <div class="x-panel reveal">
+        <div class="gh-stats" aria-label="Portfolio counts">
+          <div class="gh-stat"><b id="ghRepos">6</b><span>repositories linked here</span></div>
+          <div class="gh-stat"><b id="ghProjects">13</b><span>projects on this page</span></div>
+          <div class="gh-stat"><b id="ghCerts">6</b><span>certifications listed</span></div>
+          <div class="gh-stat"><b id="ghAchieve">4</b><span>achievements listed</span></div>
+        </div>
+        <div class="repo-grid" id="repoGrid"></div>
+        <div class="contrib">
+          <h4>Contribution-style calendar</h4>
+          <p class="muted small" style="margin:0">Sample layout data only, hand-maintained in the page code. This is <b>not</b> actual GitHub activity. Real activity lives on the GitHub profile.</p>
+          <div class="contrib-grid" id="contribGrid" aria-hidden="true"></div>
+          <div class="contrib-legend" aria-hidden="true"><span>Less</span><i></i><i style="background:rgba(250,204,0,.35)"></i><i style="background:rgba(250,204,0,.6)"></i><i style="background:rgba(250,204,0,.85)"></i><i style="background:var(--accent)"></i><span>More (sample)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="techstack" aria-label="Interactive tech stack map">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Tech stack map</p>
+          <h2>Pick a technology, see where it was used.</h2>
+          <p>Only tools already listed in the skills section. No invented proficiency percentages.</p>
+        </div>
+      </div>
+      <div class="x-panel reveal">
+        <div class="tech-cats" id="techCats" role="group" aria-label="Technology categories"></div>
+        <div class="tech-layout">
+          <div class="tech-chips" id="techChips" role="group" aria-label="Technologies"></div>
+          <div class="tech-detail" id="techDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" aria-label="Journey timeline">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Journey</p>
+          <h2>Milestones so far.</h2>
+          <p>Only dated milestones already stated on this page. Select one for detail.</p>
+        </div>
+      </div>
+      <div class="timeline reveal" id="timeline" role="group" aria-label="Timeline milestones"></div>
+      <div class="tl-detail reveal" id="timelineDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section id="education" aria-label="Education and about">
     <div class="container">
       <div class="section-head reveal">
@@ -458,6 +560,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   <section id="contact" aria-label="Contact">
     <div class="container">
       <div class="contact-box reveal">
+        <p style="margin:0 0 1rem"><span class="availability" id="availabilityPill" style="margin-top:0"><span class="dot" aria-hidden="true"></span><span class="availability-label">Open to internships and entry-level roles</span></span></p>
         <h2>Let us build something reliable.</h2>
         <p>Open to conversations about software engineering, cloud infrastructure, AI/ML, process mining, and meaningful project opportunities.</p>
         <div class="contact-lines">
@@ -481,6 +584,60 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
     <a href="#top">Back to top</a>
   </div>
 </footer>
+
+<div class="overlay" id="paletteOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="sheet">
+    <label class="sr-only" for="paletteInput" style="position:absolute;left:-999px">Search commands</label>
+    <input class="palette-input" id="paletteInput" type="text" placeholder="Type a command or section name..." autocomplete="off" />
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="Commands"></ul>
+    <p class="muted small" style="padding:.6rem 1.3rem;margin:0;border-top:1px solid var(--border)">Arrow keys to move, Enter to run, Escape to close.</p>
+  </div>
+</div>
+
+<div class="overlay" id="caseOverlay" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="caseTitle">Project case study</h3>
+      <button class="close-btn" type="button" data-close aria-label="Close case study">&times;</button>
+    </div>
+    <div class="sheet-body" id="caseBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="resumeOverlay" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="resumeTitle">Resume</h3>
+      <button class="close-btn" type="button" data-close aria-label="Close resume">&times;</button>
+    </div>
+    <div class="sheet-body" id="resumeBody"></div>
+    <div class="sheet-actions" id="resumeActions"></div>
+  </div>
+</div>
+
+<button id="assistantBtn" type="button" aria-expanded="false" aria-controls="assistantPanel" data-tooltip="Scripted helper, runs offline">Ask about Gladwin</button>
+<div id="assistantPanel" role="dialog" aria-label="Portfolio assistant">
+  <div class="assist-head">
+    <div><b>Portfolio assistant</b><span>Scripted answers from this page. Not an AI model, works offline.</span></div>
+    <button class="close-btn" id="assistClose" type="button" aria-label="Close assistant">&times;</button>
+  </div>
+  <div class="assist-body" id="assistBody" aria-live="polite"></div>
+  <div class="assist-suggest" aria-label="Suggested questions">
+    <button class="chip" type="button">Who is Gladwin?</button>
+    <button class="chip" type="button">What projects has he built?</button>
+    <button class="chip" type="button">What certifications does he have?</button>
+    <button class="chip" type="button">How can I contact him?</button>
+    <button class="chip" type="button">Can I download his resume?</button>
+  </div>
+  <form class="assist-form" id="assistForm">
+    <label for="assistInput" style="position:absolute;left:-999px">Ask a question</label>
+    <input id="assistInput" type="text" placeholder="Ask about projects, skills..." autocomplete="off" />
+    <button type="submit">Ask</button>
+  </form>
+</div>
+
+<button id="backToTop" type="button" aria-label="Back to top" data-tooltip="Back to top">&uarr;</button>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
   var root=document.documentElement;
@@ -524,5 +681,6 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   document.getElementById("year").textContent=new Date().getFullYear();
 })();
 </script>
+<script src="enhancements.js" defer></script>
 </body>
 </html>
