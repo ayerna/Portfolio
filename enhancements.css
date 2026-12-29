@@ -320,3 +320,5 @@ html[data-theme="light"] .subway-info{border-color:#161616;box-shadow:4px 4px 0 
 @media(max-width:900px){.subway-controls input{position:static;transform:none;margin:0 auto}}
 
 .sm-conn{fill:none;stroke-width:1.6;opacity:.16;transition:opacity .3s}.sm-conn-on{opacity:.95;stroke-width:3}.sm-hub polygon{stroke-width:3}
+.subway-controls input{text-align:center}
+.subway-controls input{position:static;transform:none}
