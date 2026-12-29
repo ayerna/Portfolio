@@ -6,6 +6,7 @@
 <meta name="description" content="Gladwin Benjamin, final-year B.Tech Computer Science student at SRMIST. AI engineering, full-stack development, cloud, and process mining. Incident Triage Agent, Renault hybrid LLM diagnostics, SkillBridge, and WoodCorp Celonis." />
 <meta property="og:title" content="Gladwin Benjamin | Portfolio" />
 <meta property="og:description" content="Software, cloud, and AI engineering. Final-year B.Tech CSE (Software Engineering) at SRMIST, CGPA 9.27." />
+<meta property="og:image" content="https://portfoliogladwin.vercel.app/gladwin-portrait.jpg" />
 <title>Gladwin Benjamin | Software, Cloud, and AI Engineering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,13 +59,25 @@ html[data-theme="light"] .btn-primary{border:2px solid #161616;box-shadow:3px 3p
 .btn-ghost{border-color:var(--border);background:var(--surface);color:var(--text)}
 .btn-sm{padding:.55rem .95rem;font-size:.85rem}
 .hero{padding:4.5rem 0 3rem}
-.eyebrow{margin:0 0 .9rem;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,340px);grid-template-areas:"eyebrow portrait" "title portrait" "lead portrait" "cta portrait";column-gap:clamp(2rem,5vw,4rem);align-items:start;margin-bottom:2.4rem}
+.eyebrow{grid-area:eyebrow;margin:0 0 .9rem;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:.5rem;vertical-align:middle}
 h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.03em;margin-top:0}
-h1{font-size:clamp(2.6rem,7.5vw,4.9rem);margin-bottom:1.1rem;max-width:16ch}
+h1{grid-area:title;font-size:clamp(2.5rem,4.7vw,3.9rem);margin-bottom:1.1rem;max-width:17ch}
 h1 .hl{background:var(--accent);color:var(--accent-ink);padding:0 .18em;border-radius:.12em;white-space:nowrap}
-.hero p.lead{max-width:62ch;color:var(--muted);font-size:1.12rem;margin:0 0 1.6rem}
-.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2.2rem}
+.hero p.lead{grid-area:lead;max-width:58ch;color:var(--muted);font-size:1.12rem;margin:0 0 1.6rem}
+.hero-cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:0}
+.portrait{grid-area:portrait;position:relative;margin:0;justify-self:end;align-self:center;width:100%;max-width:340px;transform:rotate(2deg);transition:transform .25s ease}
+.portrait:hover{transform:rotate(0)}
+.portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:var(--accent);border-radius:28px}
+html[data-theme="light"] .portrait::before{border:2px solid #161616}
+.portrait-frame{position:relative;border-radius:28px;overflow:hidden;background:#fff;border:2px solid var(--border);box-shadow:var(--shadow)}
+html[data-theme="light"] .portrait-frame{border:3px solid #161616;box-shadow:none}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%}
+.portrait figcaption{position:absolute;left:14px;bottom:14px;background:var(--accent);color:var(--accent-ink);font-size:.82rem;font-weight:700;padding:.45rem .85rem;border-radius:999px}
+html[data-theme="light"] .portrait figcaption{border:2px solid #161616;box-shadow:3px 3px 0 #161616}
+.portrait-badge{position:absolute;z-index:2;top:-16px;right:-8px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--surface);color:var(--text);font-family:var(--font-display);font-weight:700;transform:rotate(10deg);border:2px solid var(--border)}
+html[data-theme="light"] .portrait-badge{border:2px solid #161616;box-shadow:3px 3px 0 #161616}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;list-style:none;margin:0;padding:0}
 .stat{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:1rem 1.1rem}
 html[data-theme="light"] .stat{border:2px solid #161616;box-shadow:4px 4px 0 #161616}
@@ -137,7 +150,11 @@ footer{padding:1.6rem 0 2.2rem;border-top:1px solid var(--border);color:var(--mu
 footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
 .reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}.portrait{transition:none}}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "portrait" "lead" "cta"}
+  .portrait{justify-self:center;width:min(320px,88vw);margin:.3rem 0 1.7rem;transform:rotate(1.5deg)}
+}
 @media (max-width:860px){
   .cards,.skills-grid{grid-template-columns:1fr 1fr}
   .featured{grid-template-columns:1fr}
@@ -174,14 +191,23 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 <main id="top">
   <section class="hero">
     <div class="container">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to internships and entry-level roles, graduating 2027</p>
-      <h1>Software, cloud, and <span class="hl">AI engineering</span> that holds up under checks.</h1>
-      <p class="lead">I am Gladwin Benjamin, a final-year B.Tech Computer Science and Engineering student (Software Engineering) at SRMIST. I build AI features, full-stack applications, and cloud systems, and I verify them against written expected results before I call them done: rule checks behind LLM output, API and browser tests, and static analysis.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#work">See my work</a>
-        <a class="btn btn-ghost" href="mailto:gb5608@srmist.edu.in">gb5608@srmist.edu.in</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/gladwinbenjamin/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
+      <div class="hero-grid">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to internships and entry-level roles, graduating 2027</p>
+        <h1>Software, cloud, and <span class="hl">AI engineering</span> that holds up under checks.</h1>
+        <figure class="portrait">
+          <span class="portrait-badge" aria-hidden="true">GB</span>
+          <div class="portrait-frame">
+            <img src="gladwin-portrait.jpg" alt="Portrait of Gladwin Benjamin" width="900" height="985" fetchpriority="high" />
+            <figcaption>Gladwin Benjamin · SRMIST ’27</figcaption>
+          </div>
+        </figure>
+        <p class="lead">I am Gladwin Benjamin, a final-year B.Tech Computer Science and Engineering student (Software Engineering) at SRMIST. I build AI features, full-stack applications, and cloud systems, and I verify them against written expected results before I call them done: rule checks behind LLM output, API and browser tests, and static analysis.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn btn-ghost" href="mailto:gb5608@srmist.edu.in">gb5608@srmist.edu.in</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gladwinbenjamin/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
+        </div>
       </div>
       <ul class="stats" aria-label="Highlights">
         <li class="stat"><b>9.27 / 10</b><span>CGPA, B.Tech CSE (Software Engineering)</span></li>
@@ -245,13 +271,13 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data / Process mining</button>
       </div>
       <div class="cards" id="projectGrid">
-            <article class="card reveal" data-category="fullstack">
+        <article class="card reveal" data-category="fullstack">
           <p class="meta">3D browser game, Three.js</p>
           <h3>Rooftops Between</h3>
           <p>A 3D endless rooftop runner across India: rainy Jaipur to coastal Chennai to snowy Gulmarg. Three-lane movement, jump and slide, automatic weather, wrong-side auto rickshaws, snow blocks, kite strings, samosa collection, rare gulab jamuns, outfit shop, missions, daily route, and a saved-runs dashboard.</p>
           <ul class="tags"><li>Three.js</li><li>JavaScript</li><li>WebGL</li><li>Game Design</li><li>localStorage</li></ul>
-                      <div class="card-links"><a href="https://rooftops-between.vercel.app" target="_blank" rel="noreferrer">Play live game</a></div>
-                    </article>      
+          <div class="card-links"><a href="https://rooftops-between.vercel.app" target="_blank" rel="noreferrer">Play live game</a></div>
+        </article>
         <article class="card reveal" data-category="ai data">
           <p class="meta">Industry project, RNTBCI, with research paper draft</p>
           <h3>Hybrid LLM Framework for Vehicle Diagnostics</h3>
