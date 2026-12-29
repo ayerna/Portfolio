@@ -13,9 +13,9 @@ All editable data lives in `PORTFOLIO_DATA` at the top of `enhancements.js`:
   AI/ML, Full-Stack, Cloud/DevOps, Data Analytics, SAP), listed in
   `resume.roles`. `resume.pdf` at the root is the Software Engineering default.
   Rebuild them with `build_resumes.py` (needs reportlab).
-- **GitHub dashboard**: edit the `repos` array. The contribution calendar is
-  sample layout data (seeded pattern), clearly labelled on the page — it is not
-  live GitHub activity and there is no GitHub API call.
+- **GitHub dashboard**: edit the `repos` array. Data is maintained by hand,
+  no GitHub API is called.
+
 - **Tech stack map**: edit `techStack` (category, description, related project titles).
   Project titles must match the card headings exactly for case-study links to work.
 - **Journey timeline**: edit `timeline` (when, title, detail).

@@ -4,9 +4,7 @@
    - availability: change status/label to update the hero pill.
    - resume: drop a resume.pdf next to index.html, then set
      available:true (path can be changed here too).
-   - repos / contributions: manually maintained GitHub data.
-     The contribution calendar is SAMPLE layout data, labelled
-     as such on the page. It is not live GitHub activity.
+   - repos: manually maintained GitHub data, no live API.
    - techStack, timeline, caseStudies, assistant: local content
      taken from what is already on this page.
    ============================================================ */
@@ -44,7 +42,6 @@
     ],
     /* Sample pattern only. Replace with hand-entered levels (0-4)
        if you ever want real, manually recorded activity here. */
-    contributionsSampleSeed: 7,
     timeline: [
       { when: "Jan 2025", title: "CINTEL Student Association", detail: "Joined the Event Management Team. Organised 3+ hackathons and technical events with 200+ participants since Jan 2025." },
       { when: "Jan-May 2025", title: "SAP S/4HANA ERP course, 98/100", detail: "Introduction to ERP using GBI 3.30 on SAP S/4HANA through the university elective. Top performer, certificate received in person. Coursework exposure, not production ERP implementation." },
@@ -694,17 +691,6 @@
     setStat("ghProjects", projectCards().length);
     setStat("ghCerts", $$(".cert li").length);
     setStat("ghAchieve", $$(".achieve li").length);
-    /* Deterministic sample pattern, clearly labelled on the page. */
-    var grid = $("#contribGrid");
-    if (grid) {
-      var seed = PORTFOLIO_DATA.contributionsSampleSeed, cells = "";
-      for (var i = 0; i < 26 * 7; i++) {
-        seed = (seed * 1103515245 + 12345) % 2147483648;
-        var lvl = seed % 10 < 4 ? 0 : (seed % 4) + 1;
-        cells += '<i class="' + (lvl ? "l" + lvl : "") + '"></i>';
-      }
-      grid.innerHTML = cells;
-    }
   }
 
   /* ---------- Interactive tech stack map ---------- */
