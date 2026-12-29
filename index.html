@@ -64,7 +64,7 @@ html[data-theme="light"] .btn-primary{border:2px solid #161616;box-shadow:3px 3p
 .btn-ghost{border-color:var(--border);background:var(--surface);color:var(--text)}
 .btn-sm{padding:.55rem .95rem;font-size:.85rem}
 .hero{padding:4.5rem 0 3rem}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,340px);grid-template-areas:"eyebrow resume" "title portrait" "lead portrait";column-gap:clamp(2rem,5vw,4rem);align-items:start;margin-bottom:2.4rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,340px);grid-template-areas:"eyebrow portrait" "title portrait" "lead portrait";column-gap:clamp(2rem,5vw,4rem);align-items:start;margin-bottom:2.4rem}
 .eyebrow{grid-area:eyebrow;margin:0 0 .9rem;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:.5rem;vertical-align:middle}
 h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.03em;margin-top:0}
@@ -157,7 +157,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}.portrait{transition:none}}
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "resume" "portrait" "lead"}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "portrait" "lead"}
   .portrait{justify-self:center;width:min(320px,88vw);margin:.3rem 0 1.7rem;transform:rotate(1.5deg)}
 }
 @media (max-width:860px){
@@ -192,6 +192,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
       <div class="nav-actions">
         <button class="palette-btn" type="button" data-open-palette aria-label="Open command palette"><span class="palette-label">Search</span><kbd>Ctrl K</kbd></button>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">Light mode</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-open-resume>Resume</button>
         <a class="btn btn-primary btn-sm" href="https://github.com/ayerna" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </nav>
@@ -203,7 +204,6 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
       <div class="hero-grid">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to internships and entry-level roles, graduating 2027</p>
         <h1>Software, cloud, and <span class="hl">AI engineering</span> that holds up under checks.</h1>
-        <button class="btn btn-primary hero-resume" type="button" data-open-resume>Resume</button>
         <figure class="portrait">
           <span class="portrait-badge" aria-hidden="true">GB</span>
           <div class="portrait-frame">
