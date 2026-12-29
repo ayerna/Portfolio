@@ -116,7 +116,7 @@ html[data-theme="light"] .card{border:2px solid #161616;box-shadow:4px 4px 0 #16
 .card h3{font-size:1.2rem;margin-bottom:.5rem}
 .card p{color:var(--muted);margin:0 0 .9rem;font-size:.96rem;flex:1}
 .card .meta{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
-.highlights{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.45rem;flex:1}.highlights li{color:var(--muted);font-size:.95rem;line-height:1.45;padding-left:1.05rem;position:relative}.highlights li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:700}.card .tags{margin-top:auto}.card{gap:.15rem}.case-btn{margin:.2rem 0 .8rem}.card .meta{min-height:2.5em;display:flex;align-items:flex-start}.card h3{min-height:2.4em;line-height:1.2;margin:0 0 .7rem}.card .highlights{margin-top:0}.card{gap:0}.featured-side{display:flex;flex-direction:column}.flow-diagram{width:100%;height:auto;flex:1}.fd-box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.fd-accent{stroke:var(--accent);stroke-width:2}.fd-t{fill:var(--text);font-size:16px;font-weight:700}.fd-s{fill:var(--muted);font-size:12.5px}.fd-line{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#arr)}.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
+.highlights{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.45rem;flex:1}.highlights li{color:var(--muted);font-size:.95rem;line-height:1.45;padding-left:1.05rem;position:relative}.highlights li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:700}.card .tags{margin-top:auto}.card{gap:.15rem}.case-btn{margin:.2rem 0 .8rem}.card .meta{min-height:2.5em;display:flex;align-items:flex-start}.card h3{min-height:2.4em;line-height:1.2;margin:0 0 .7rem}.card .highlights{margin-top:0}.card{gap:0}.featured-side{display:flex;flex-direction:column}.flow-diagram{width:100%;height:auto;flex:1}.fd-box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.fd-accent{stroke:var(--accent);stroke-width:2}.fd-t{fill:var(--text);font-size:16px;font-weight:700}.fd-s{fill:var(--muted);font-size:12.5px}.fd-line{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#arr)}.theme-btn{font-size:1.05rem;line-height:1;padding:.45rem .6rem}.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
 .tags li{font-size:.78rem;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:.25rem .6rem;color:var(--muted);background:var(--bg-soft)}
 .card-links{display:flex;flex-wrap:wrap;gap:.5rem}
 .card-links a{font-weight:700;font-size:.9rem;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
@@ -191,7 +191,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
       </ul>
       <div class="nav-actions">
         <button class="palette-btn" type="button" data-open-palette aria-label="Open command palette"><span class="palette-label">Search</span><kbd>Ctrl K</kbd></button>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">Light mode</button>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☀️</button>
         <button class="btn btn-ghost btn-sm" type="button" data-open-resume>Resume</button>
         <a class="btn btn-primary btn-sm" href="https://github.com/ayerna" target="_blank" rel="noreferrer">GitHub</a>
       </div>
@@ -636,7 +636,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   try{saved=localStorage.getItem("gb-theme");}catch(e){}
   if(saved==="light"||saved==="dark"){root.setAttribute("data-theme",saved);}else{root.setAttribute("data-theme",(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");}
   if(window.matchMedia){window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){var cur=null;try{cur=localStorage.getItem("gb-theme");}catch(e){}if(cur!=="light"&&cur!=="dark"){root.setAttribute("data-theme",ev.matches?"dark":"light");label();}});}
-  function label(){toggle.textContent=root.getAttribute("data-theme")==="dark"?"Light mode":"Dark mode";}
+  function label(){toggle.textContent=root.getAttribute("data-theme")==="dark"?"☀️":"🌙";}
   label();
   toggle.addEventListener("click",function(){
     var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
