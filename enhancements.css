@@ -313,3 +313,5 @@ html[data-theme="light"] .subway-info{border-color:#161616;box-shadow:4px 4px 0 
 .subway-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
 @media(max-width:900px){.subway-layout{grid-template-columns:1fr}.subway-info{position:static}.subway-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sm-draw{animation:none;stroke-dasharray:none}.sm-line,.sm-station{transition:none}}
+
+.subway-info{position:static;margin-bottom:1rem}

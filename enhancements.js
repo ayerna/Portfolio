@@ -707,29 +707,16 @@
         g.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectTech(it[0]);} });
       });
     });
-    var hubY = 48 + cats.length*72 + 18;
-    var hl = el("text",{x:14,y:hubY+4,"class":"sm-cat"},smSvg); hl.textContent="Projects ◆";
-    projNames.forEach(function(p,i){
-      var x = 210 + (i%6)*170, y = hubY + Math.floor(i/6)*58;
-      var g = el("g",{"class":"sm-hub",tabindex:"0",role:"button","aria-label":"Project "+p},smSvg);
-      el("polygon",{points:x+","+(y-13)+" "+(x+13)+","+y+" "+x+","+(y+13)+" "+(x-13)+","+y},g);
-      var tx = el("text",{x:x+20,y:y+4},g);
-      tx.textContent = p.length>24 ? p.slice(0,23)+"…" : p;
-      hubEls[p]=g;
-      g.addEventListener("click",function(){ selectProject(p); });
-      g.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectProject(p);} });
-    });
     var info = $("#subwayInfo");
     function caseBtn(p){ return '<button type="button" class="case-link" data-case="'+esc(p)+'">Case study: '+esc(p)+'</button>'; }
     function wireCase(){ $$("[data-case]",info).forEach(function(a){ a.addEventListener("click",function(){ openCaseStudy(a.getAttribute("data-case")); }); }); }
     function dimExcept(names, catIdx){
       techs.forEach(function(t){ stationEls[t.name].classList.toggle("sm-dim", !!names && names.indexOf(t.name)<0); stationEls[t.name].classList.remove("sm-selected"); });
       lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && i!==catIdx); });
-      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!names && !projects[p].some(function(n){return names.indexOf(n)>=0;})); });
     }
     function resetMap(){
       dimExcept(null,null);
-      info.innerHTML = "<h4>Engineering subway map</h4><p>"+techs.length+" technologies on "+cats.length+" lines, "+projNames.length+" project interchanges.</p><p>Pick a station to see where it was used, or a ◆ hub to see a project's route.</p>";
+      info.innerHTML = "<h4>Engineering subway map</h4><p>"+techs.length+" technologies on "+cats.length+" lines. Pick a station to see where it was used.</p>";
     }
     function selectTech(name){
       var t = techs.filter(function(x){return x.name===name;})[0]; if(!t) return;
@@ -776,16 +763,6 @@
       else info.innerHTML="<h4>Search</h4><p>"+matches.length+" matching station"+(matches.length===1?"":"s")+(matches.length?": "+matches.map(function(t){return esc(t.name);}).join(", "):".")+"</p>";
     });
     $("#subwayReset").addEventListener("click",function(){ $("#subwaySearch").value=""; resetMap(); });
-    $("#subwayProjectsBtn").addEventListener("click",function(){
-      dimExcept(null,null);
-      info.innerHTML="<h4>Project interchanges ◆</h4>"+projNames.map(caseBtn).join("");
-      wireCase();
-    });
-    var listEl=$("#subwayList");
-    listEl.innerHTML=cats.map(function(c){ return '<div class="panel"><h3>'+esc(c.category)+'</h3><ul class="tags">'+c.items.map(function(it){return "<li>"+esc(it[0])+"</li>";}).join("")+"</ul></div>"; }).join("");
-    $("#subwayListBtn").addEventListener("click",function(){
-      var show=listEl.hidden; listEl.hidden=!show; this.setAttribute("aria-pressed",show?"true":"false");
-    });
     document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") resetMap(); });
     resetMap();
   }

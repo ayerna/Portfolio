@@ -431,16 +431,11 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <div class="subway-controls" role="group" aria-label="Map controls">
           <div class="subway-filters" id="subwayFilters"></div>
           <input id="subwaySearch" type="search" placeholder="Search technology" aria-label="Search technology" />
-          <button class="chip" type="button" id="subwayProjectsBtn">View all projects</button>
-          <button class="chip" type="button" id="subwayListBtn" aria-pressed="false">List view</button>
           <button class="chip" type="button" id="subwayReset">Reset</button>
         </div>
-        <div class="subway-layout">
-          <div class="subway-scroll" id="subwayScroll"><svg id="subwayMap" viewBox="0 0 1240 800" role="group" aria-label="Engineering subway map of skills"></svg></div>
-          <div class="subway-info" id="subwayInfo" aria-live="polite"></div>
-        </div>
-        <div class="subway-list" id="subwayList" hidden></div>
-        <p class="small" style="color:var(--muted);margin:.8rem 0 0">Lines are categories, stations are technologies, ◆ hubs are projects. Every connection is a technology actually used in that project. No proficiency percentages.</p>
+        <div class="subway-info" id="subwayInfo" aria-live="polite"></div>
+        <div class="subway-scroll" id="subwayScroll"><svg id="subwayMap" viewBox="0 0 1240 680" role="group" aria-label="Engineering subway map of skills"></svg></div>
+        <p class="small" style="color:var(--muted);margin:.8rem 0 0">Lines are categories, stations are technologies. Click a station to see the projects it was actually used in. No proficiency percentages.</p>
       </div>
       <div class="two-col" style="margin-top:1rem">
         <div class="panel reveal">
