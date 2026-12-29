@@ -60,7 +60,7 @@
         ["Python", "AI pipelines, APIs, data work, and automation.", ["Incident Triage Agent with Human Approval", "Hybrid LLM Framework for Vehicle Diagnostics", "Diabetes Risk Predictor", "YouTube Downloader"]],
         ["JavaScript", "Browser apps, games, and full-stack features.", ["Rooftops Between", "SkillBridge", "Ameesha Battle", "Lesson Creation Tool"]],
         ["TypeScript", "Typed frontend code for larger React apps.", ["Incident Triage Agent with Human Approval"]],
-        ["SQL", "Relational queries and data modelling.", ["Lesson Creation Tool"]],
+        ["SQL", "Relational queries and data modelling.", ["Lesson Creation Tool", "Incident Triage Agent with Human Approval"]],
         ["Bash", "Shell scripting on Linux.", ["Self-Healing Cloud Infrastructure"]]
       ]},
       { category: "Frontend", items: [
@@ -81,7 +81,7 @@
         ["PostgreSQL", "Relational database with transactions and migrations.", ["Incident Triage Agent with Human Approval"]],
         ["MySQL", "Relational database used in coursework and projects.", []],
         ["MongoDB", "Document database for flexible schemas.", []],
-        ["Firestore", "Real-time document database from Firebase.", ["SkillBridge"]]
+        ["Firestore", "Real-time document database from Firebase.", ["SkillBridge", "Ameesha Battle"]]
       ]},
       { category: "AI / ML", items: [
         ["LLMs", "Large language models with checks around their output, not blind trust.", ["Hybrid LLM Framework for Vehicle Diagnostics", "Incident Triage Agent with Human Approval"]],
@@ -120,7 +120,7 @@
         ["Process Mining", "Finding bottlenecks and rework from event logs.", ["WoodCorp Order-to-Cash Process Mining"]]
       ]},
       { category: "Tools & Testing", items: [
-        ["Git", "Version control with feature branches.", ["Incident Triage Agent with Human Approval"]],
+        ["Git", "Version control with feature branches.", ["Incident Triage Agent with Human Approval", "SkillBridge"]],
         ["GitHub", "Code hosting, reviews, and collaboration.", ["SkillBridge", "Incident Triage Agent with Human Approval"]],
         ["pytest", "Python testing, including live API and rollback tests.", ["Incident Triage Agent with Human Approval"]],
         ["Vitest", "Fast unit testing for JavaScript and TypeScript.", ["SkillBridge Testing: Vitest, Postman, Playwright"]],
@@ -762,7 +762,7 @@
     function applyDim(names, catIdx, proj, directTech){
       techs.forEach(function(t){ stationEls[t.name].classList.toggle("sm-dim", !!names && names.indexOf(t.name)<0); stationEls[t.name].classList.remove("sm-selected"); });
       lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && catIdx.indexOf(i)<0); });
-      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!proj && p!==proj && !(names && projects[p].some(function(n){return names.indexOf(n)>=0;}))); hubEls[p].classList.toggle("sm-hub-on", p===proj || (!!directTech && projects[p].indexOf(directTech)>=0)); });
+      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", (!!proj && p!==proj) || (!!directTech && projects[p].indexOf(directTech)<0)); hubEls[p].classList.toggle("sm-hub-on", p===proj || (!!directTech && projects[p].indexOf(directTech)>=0)); });
       $$(".sm-dot",smSvg).forEach(function(d){ d.remove(); });
       connEls.forEach(function(c){
         var on = !names && !proj ? true : (proj ? c.project===proj : (directTech ? c.tech===directTech : names.indexOf(c.tech)>=0));
