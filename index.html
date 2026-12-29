@@ -6,9 +6,7 @@
 <meta name="description" content="Gladwin Benjamin, final-year B.Tech Computer Science student at SRMIST. AI engineering, full-stack development, cloud, and process mining. Incident Triage Agent, Renault hybrid LLM diagnostics, SkillBridge, and WoodCorp Celonis." />
 <meta property="og:title" content="Gladwin Benjamin | Portfolio" />
 <meta property="og:description" content="Software, cloud, and AI engineering. Final-year B.Tech CSE (Software Engineering) at SRMIST, CGPA 9.27." />
-<meta property="og:image" content="https//portfoliogladwin.vercel.app/og-banner.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://portfoliogladwin.vercel.app/og-banner.jpg" />
+<meta property="og:image" content="https://portfoliogladwin.vercel.app/og-banner.jpg" />
 <title>Gladwin Benjamin | Software, Cloud, and AI Engineering</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd60a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' text-anchor='middle' fill='%23161616'%3EGB%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -114,7 +112,7 @@ html[data-theme="light"] .card{border:2px solid #161616;box-shadow:4px 4px 0 #16
 .card h3{font-size:1.2rem;margin-bottom:.5rem}
 .card p{color:var(--muted);margin:0 0 .9rem;font-size:.96rem;flex:1}
 .card .meta{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
+.highlights{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.45rem;flex:1}.highlights li{color:var(--muted);font-size:.95rem;line-height:1.45;padding-left:1.05rem;position:relative}.highlights li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:700}.card .tags{margin-top:auto}.card{gap:.15rem}.case-btn{margin:.2rem 0 .8rem}.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
 .tags li{font-size:.78rem;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:.25rem .6rem;color:var(--muted);background:var(--bg-soft)}
 .card-links{display:flex;flex-wrap:wrap;gap:.5rem}
 .card-links a{font-weight:700;font-size:.9rem;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
@@ -282,21 +280,24 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <article class="card reveal" data-category="fullstack">
           <p class="meta">3D browser game, Three.js</p>
           <h3>Rooftops Between</h3>
-          <p>A 3D endless rooftop runner across India: rainy Jaipur to coastal Chennai to snowy Gulmarg. Three-lane movement, jump and slide, automatic weather, wrong-side auto rickshaws, snow blocks, kite strings, samosa collection, rare gulab jamuns, outfit shop, missions, daily route, and a saved-runs dashboard.</p>
+          <ul class="highlights"><li>Jaipur → Chennai → Gulmarg</li><li>3 lanes, jump + slide, auto weather</li><li>Samosas, gulab jamuns, outfit shop</li></ul>
+          <p class="card-desc" hidden>A 3D endless rooftop runner across India: rainy Jaipur to coastal Chennai to snowy Gulmarg. Three-lane movement, jump and slide, automatic weather, wrong-side auto rickshaws, snow blocks, kite strings, samosa collection, rare gulab jamuns, outfit shop, missions, daily route, and a saved-runs dashboard.</p>
           <ul class="tags"><li>Three.js</li><li>JavaScript</li><li>WebGL</li><li>Game Design</li><li>localStorage</li></ul>
           <div class="card-links"><a href="https://rooftops-between.vercel.app" target="_blank" rel="noreferrer">Play live game</a></div>
         </article>
         <article class="card reveal" data-category="ai data">
           <p class="meta">Industry project, RNTBCI, with research paper draft</p>
           <h3>Hybrid LLM Framework for Vehicle Diagnostics</h3>
-          <p>AI diagnostics for EV battery telemetry: a sliding-window pipeline turns sensor streams into structured JSON knowledge entries, deterministic rules check severity, and a local LLM explains each finding. Rule-engine check: 9/9 cases. Built with Mayank Raj and Sarvesh Sathyanarayanan.</p>
+          <ul class="highlights"><li>EV battery telemetry pipeline</li><li>Rules first, local LLM explains</li><li>Rule check: 9/9 cases</li></ul>
+          <p class="card-desc" hidden>AI diagnostics for EV battery telemetry: a sliding-window pipeline turns sensor streams into structured JSON knowledge entries, deterministic rules check severity, and a local LLM explains each finding. Rule-engine check: 9/9 cases. Built with Mayank Raj and Sarvesh Sathyanarayanan.</p>
           <ul class="tags"><li>Python</li><li>Pandas</li><li>Ollama</li><li>LLMs</li></ul>
           <div class="card-links"><a href="https://github.com/ayerna/RNTBCI-POC-5-demo" target="_blank" rel="noreferrer">View source code</a></div>
         </article>
         <article class="card reveal" data-category="fullstack ai">
           <p class="meta">Full-stack platform, team of 3</p>
           <h3>SkillBridge</h3>
-          <p>Peer-to-peer skill exchange for students: offer and request skills, messaging, profiles, and an admin dashboard with analytics. Firebase Auth and Firestore, SendGrid OTP verification. Verified with Vitest 70/70, a 16-request Postman collection (22 assertions), and a 14/14 Playwright suite with request guards.</p>
+          <ul class="highlights"><li>Peer skill exchange + messaging</li><li>Admin dashboard with analytics</li><li>Vitest 70/70, Playwright 14/14</li></ul>
+          <p class="card-desc" hidden>Peer-to-peer skill exchange for students: offer and request skills, messaging, profiles, and an admin dashboard with analytics. Firebase Auth and Firestore, SendGrid OTP verification. Verified with Vitest 70/70, a 16-request Postman collection (22 assertions), and a 14/14 Playwright suite with request guards.</p>
           <ul class="tags"><li>Next.js</li><li>React</li><li>Node.js</li><li>Firebase</li><li>SendGrid</li></ul>
           <div class="card-links">
             <a href="https://skbridgesrm.vercel.app/" target="_blank" rel="noreferrer">View live project</a>
@@ -306,19 +307,22 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <article class="card reveal" data-category="data ai">
           <p class="meta">Celonis case study, basis for major project</p>
           <h3>WoodCorp Order-to-Cash Process Mining</h3>
-          <p>Process mining of 19,953 orders in Celonis: mapped the real Order-to-Cash flow, found 64% on-time delivery against an 80% target, quantified 11.82M euros in annual late-delivery cost, and built a business case showing 5.17M euros recoverable. Root cause: a 33-day pre-production wait and systematic overpromising.</p>
+          <ul class="highlights"><li>19,953 orders analysed</li><li>64% on-time vs 80% target</li><li>€5.17M modelled recoverable</li></ul>
+          <p class="card-desc" hidden>Process mining of 19,953 orders in Celonis: mapped the real Order-to-Cash flow, found 64% on-time delivery against an 80% target, quantified 11.82M euros in annual late-delivery cost, and built a business case showing 5.17M euros recoverable. Root cause: a 33-day pre-production wait and systematic overpromising.</p>
           <ul class="tags"><li>Celonis</li><li>PQL</li><li>Process Mining</li><li>Knowledge Models</li></ul>
         </article>
         <article class="card reveal" data-category="ai">
           <p class="meta">Vision language models, document verification, in progress</p>
           <h3>KYC Document Verification using Vision Language Models</h3>
-          <p>Work in progress, not a finished system. Exploring LayoutLMv3 with LoRA for extracting and structuring fields from Aadhaar, PAN, and passport images, with image preprocessing and OCR validation. Evaluation and a demo interface are still to be completed, so no accuracy or latency results are claimed yet.</p>
+          <ul class="highlights"><li>Work in progress</li><li>LayoutLMv3 + LoRA field extraction</li><li>No accuracy claims yet</li></ul>
+          <p class="card-desc" hidden>Work in progress, not a finished system. Exploring LayoutLMv3 with LoRA for extracting and structuring fields from Aadhaar, PAN, and passport images, with image preprocessing and OCR validation. Evaluation and a demo interface are still to be completed, so no accuracy or latency results are claimed yet.</p>
           <ul class="tags"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>LoRA</li><li>OpenCV</li></ul>
         </article>
         <article class="card reveal" data-category="ai">
           <p class="meta">Machine learning, explainable predictions</p>
           <h3>Diabetes Risk Predictor</h3>
-          <p>A Streamlit app that predicts diabetes risk from health indicators with logistic regression and explains each prediction with SHAP visualisations.</p>
+          <ul class="highlights"><li>Logistic regression risk prediction</li><li>SHAP explanations per prediction</li><li>Live Streamlit app</li></ul>
+          <p class="card-desc" hidden>A Streamlit app that predicts diabetes risk from health indicators with logistic regression and explains each prediction with SHAP visualisations.</p>
           <ul class="tags"><li>Python</li><li>Streamlit</li><li>scikit-learn</li><li>SHAP</li></ul>
           <div class="card-links">
             <a href="https://diabetes-risk-predictor-ayerna.streamlit.app/" target="_blank" rel="noreferrer">View live project</a>
@@ -328,38 +332,44 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <article class="card reveal" data-category="cloud">
           <p class="meta">Cloud infrastructure, AWS</p>
           <h3>Self-Healing Cloud Infrastructure</h3>
-          <p>Detects infrastructure failures and restores affected services automatically, reducing manual intervention and improving operational resilience.</p>
+          <ul class="highlights"><li>Detects infrastructure failures</li><li>Auto-restores affected services</li><li>AWS + Terraform</li></ul>
+          <p class="card-desc" hidden>Detects infrastructure failures and restores affected services automatically, reducing manual intervention and improving operational resilience.</p>
           <ul class="tags"><li>AWS</li><li>Terraform</li><li>Python</li><li>Linux</li><li>Docker</li></ul>
         </article>
         <article class="card reveal" data-category="cloud fullstack">
           <p class="meta">DevOps pipeline, AWS</p>
           <h3>Multi-Tenant DevOps Pipeline</h3>
-          <p>Containerised delivery on AWS: Jenkins CI builds images and pushes them through ECR, Terraform provisions the infrastructure, Kubernetes runs the workloads, Ansible handles deployment configuration, Traefik routes traffic, and Prometheus with Grafana covers metrics and dashboards.</p>
+          <ul class="highlights"><li>Jenkins CI → ECR → Kubernetes</li><li>Terraform + Ansible + Traefik</li><li>Prometheus + Grafana monitoring</li></ul>
+          <p class="card-desc" hidden>Containerised delivery on AWS: Jenkins CI builds images and pushes them through ECR, Terraform provisions the infrastructure, Kubernetes runs the workloads, Ansible handles deployment configuration, Traefik routes traffic, and Prometheus with Grafana covers metrics and dashboards.</p>
           <ul class="tags"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>Jenkins</li><li>ECR</li><li>Ansible</li><li>Traefik</li><li>Prometheus</li><li>Grafana</li></ul>
         </article>
         <article class="card reveal" data-category="fullstack">
           <p class="meta">AI-assisted lesson authoring, QC built in</p>
           <h3>Lesson Creation Tool</h3>
-          <p>Builds 45-minute lessons from a title and objective, with two QC layers (factual accuracy, instructional quality) and instructor review, edit, and export. Both sample lessons (HTTP, SQL JOINs) run exactly 45 minutes.</p>
+          <ul class="highlights"><li>45-minute lessons from a title</li><li>Two QC layers built in</li><li>Instructor review and export</li></ul>
+          <p class="card-desc" hidden>Builds 45-minute lessons from a title and objective, with two QC layers (factual accuracy, instructional quality) and instructor review, edit, and export. Both sample lessons (HTTP, SQL JOINs) run exactly 45 minutes.</p>
           <ul class="tags"><li>JavaScript</li><li>Instructional Design</li><li>Quality Checks</li></ul>
         </article>
         <article class="card reveal" data-category="fullstack">
           <p class="meta">Real-time multiplayer game</p>
           <h3>Ameesha Battle</h3>
-          <p>Browser-based 2-player real-time 2D fighting game where answering trivia questions triggers attacks. Private rooms with join codes, Firebase multiplayer sync, persistent profiles and leaderboards.</p>
+          <ul class="highlights"><li>Trivia answers trigger attacks</li><li>Live online rooms + join codes</li><li>Firebase sync + leaderboard</li></ul>
+          <p class="card-desc" hidden>Browser-based 2-player real-time 2D fighting game where answering trivia questions triggers attacks. Private rooms with join codes, Firebase multiplayer sync, persistent profiles and leaderboards.</p>
           <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Real-time Multiplayer</li></ul>
                         <div class="card-links"><a href="https://ameesha-battle.vercel.app" target="_blank" rel="noreferrer">Play live game</a><a href="https://github.com/ayerna/Ameesha-Battle" target="_blank" rel="noreferrer">View source</a></div>
         </article>
         <article class="card reveal" data-category="fullstack">
           <p class="meta">Testing, same codebase, three tools</p>
           <h3>SkillBridge Testing: Vitest, Postman, Playwright</h3>
-          <p>One platform verified three ways: 70-case Vitest suite (all passing), Postman API testing of the send-OTP route (16 requests, 22 assertions on JSON and 200/400/500 codes), and a 14-test Playwright suite (14/14 in 7.9s) with guards blocking any OTP, sign-in, or database write. SonarQube static analysis: 22 open issues triaged, Security A, Maintainability A.</p>
+          <ul class="highlights"><li>Vitest 70/70 passing</li><li>Postman 16 requests, 22 assertions</li><li>Playwright 14/14, Sonar Security A</li></ul>
+          <p class="card-desc" hidden>One platform verified three ways: 70-case Vitest suite (all passing), Postman API testing of the send-OTP route (16 requests, 22 assertions on JSON and 200/400/500 codes), and a 14-test Playwright suite (14/14 in 7.9s) with guards blocking any OTP, sign-in, or database write. SonarQube static analysis: 22 open issues triaged, Security A, Maintainability A.</p>
           <ul class="tags"><li>Vitest</li><li>Postman</li><li>Playwright</li><li>SonarQube</li></ul>
         </article>
         <article class="card reveal" data-category="ai">
           <p class="meta">Desktop utility</p>
           <h3>YouTube Downloader</h3>
-          <p>A Python and Tkinter desktop app for downloading authorised YouTube videos as MP4 or audio as MP3, with selectable quality, progress tracking, and configurable download folders.</p>
+          <ul class="highlights"><li>MP4 video / MP3 audio</li><li>Quality selection + progress</li><li>Python desktop app</li></ul>
+          <p class="card-desc" hidden>A Python and Tkinter desktop app for downloading authorised YouTube videos as MP4 or audio as MP3, with selectable quality, progress tracking, and configurable download folders.</p>
           <ul class="tags"><li>Python</li><li>Tkinter</li><li>yt-dlp</li><li>FFmpeg</li></ul>
           <div class="card-links"><a href="https://github.com/ayerna/YouTubeDownloader" target="_blank" rel="noreferrer">View source code</a></div>
         </article>
