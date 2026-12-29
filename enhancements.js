@@ -94,7 +94,10 @@
         ["LoRA", "Parameter-efficient fine-tuning of large models.", ["KYC Document Verification using Vision Language Models"]],
         ["scikit-learn", "Classical machine learning.", ["Diabetes Risk Predictor"]],
         ["SHAP", "Explaining model predictions feature by feature.", ["Diabetes Risk Predictor"]],
-        ["Pandas", "Data wrangling and analysis in Python.", ["Hybrid LLM Framework for Vehicle Diagnostics"]]
+        ["Pandas", "Data wrangling and analysis in Python.", ["Hybrid LLM Framework for Vehicle Diagnostics"]],
+        ["Prompt engineering", "Designing prompts with checks around the output.", ["Incident Triage Agent with Human Approval", "Hybrid LLM Framework for Vehicle Diagnostics"]],
+        ["Model evaluation", "Checking model output against expected results.", ["Incident Triage Agent with Human Approval"]],
+        ["OpenCV", "Image preprocessing for document verification.", ["KYC Document Verification using Vision Language Models"]]
       ]},
       { category: "Cloud", items: [
         ["AWS", "Cloud infrastructure, security, and deployment. Three AWS certifications.", ["Self-Healing Cloud Infrastructure", "Multi-Tenant DevOps Pipeline"]],
@@ -675,49 +678,116 @@
     });
   }
 
-  /* ---------- Interactive tech stack map ---------- */
-  var techCats = $("#techCats"), techChips = $("#techChips"), techDetail = $("#techDetail");
-  function showTech(item) {
-    $$(".tech-chips .chip").forEach(function (c) {
-      c.setAttribute("aria-pressed", c.textContent === item[0] ? "true" : "false");
-    });
-    var projects = item[2] || [];
-    techDetail.innerHTML = "<h4>" + esc(item[0]) + "</h4><p>" + esc(item[1]) + "</p>" +
-      (projects.length
-        ? "<p><b>Used in:</b></p><ul>" + projects.map(function (p) {
-            return '<li><a href="#work" data-case="' + esc(p) + '">' + esc(p) + "</a></li>";
-          }).join("") + "</ul>"
-        : '<p class="small">Listed in the skills section above; no featured project card uses it yet.</p>');
-    $$("[data-case]", techDetail).forEach(function (a) {
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        openCaseStudy(a.getAttribute("data-case"));
+
+  /* ---------- Engineering subway map ---------- */
+  var smSvg = $("#subwayMap");
+  if (smSvg) {
+    var COLORS = ["#e8b400","#2563eb","#059669","#7c3aed","#db2777","#ea580c","#0891b2","#65a30d","#475569"];
+    var cats = PORTFOLIO_DATA.techStack;
+    var techs = [], projects = {};
+    cats.forEach(function(c,ci){ c.items.forEach(function(it){ techs.push({name:it[0],desc:it[1],projects:it[2]||[],cat:c.category,ci:ci}); (it[2]||[]).forEach(function(p){ (projects[p]=projects[p]||[]).push(it[0]); }); }); });
+    var projNames = Object.keys(projects);
+    var NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+    var stationEls = {}, lineEls = [], hubEls = {};
+    cats.forEach(function(c,ci){
+      var y = 48 + ci*72;
+      var lab = el("text",{x:14,y:y+4,"class":"sm-cat"},smSvg); lab.textContent = c.category;
+      var x0=190, x1=1200, n=c.items.length;
+      var path = el("path",{d:"M"+x0+" "+y+" H"+x1,stroke:COLORS[ci%COLORS.length],"class":"sm-line sm-draw"},smSvg);
+      lineEls.push(path);
+      c.items.forEach(function(it,i){
+        var x = n===1 ? (x0+x1)/2 : x0 + (x1-x0)*i/(n-1);
+        var g = el("g",{"class":"sm-station",tabindex:"0",role:"button","aria-label":it[0]+", "+c.category},smSvg);
+        el("circle",{cx:x,cy:y,r:7.5,stroke:COLORS[ci%COLORS.length]},g);
+        var tx = el("text",{x:x,y:(i%2? y+26 : y-16),"text-anchor": i===0?"start":(i===n-1?"end":"middle"),"class":"sm-label"},g);
+        tx.textContent = it[0];
+        stationEls[it[0]] = g;
+        g.addEventListener("click",function(){ selectTech(it[0]); });
+        g.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectTech(it[0]);} });
       });
     });
-  }
-  function showTechCategory(cat) {
-    $$("#techCats .chip").forEach(function (c) {
-      c.setAttribute("aria-pressed", c.textContent === cat.category ? "true" : "false");
+    var hubY = 48 + cats.length*72 + 18;
+    var hl = el("text",{x:14,y:hubY+4,"class":"sm-cat"},smSvg); hl.textContent="Projects ◆";
+    projNames.forEach(function(p,i){
+      var x = 210 + (i%6)*170, y = hubY + Math.floor(i/6)*58;
+      var g = el("g",{"class":"sm-hub",tabindex:"0",role:"button","aria-label":"Project "+p},smSvg);
+      el("polygon",{points:x+","+(y-13)+" "+(x+13)+","+y+" "+x+","+(y+13)+" "+(x-13)+","+y},g);
+      var tx = el("text",{x:x+20,y:y+4},g);
+      tx.textContent = p.length>24 ? p.slice(0,23)+"…" : p;
+      hubEls[p]=g;
+      g.addEventListener("click",function(){ selectProject(p); });
+      g.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectProject(p);} });
     });
-    techChips.innerHTML = "";
-    cat.items.forEach(function (item) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = item[0];
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", function () { showTech(item); });
-      techChips.appendChild(b);
+    var info = $("#subwayInfo");
+    function caseBtn(p){ return '<button type="button" class="case-link" data-case="'+esc(p)+'">Case study: '+esc(p)+'</button>'; }
+    function wireCase(){ $$("[data-case]",info).forEach(function(a){ a.addEventListener("click",function(){ openCaseStudy(a.getAttribute("data-case")); }); }); }
+    function dimExcept(names, catIdx){
+      techs.forEach(function(t){ stationEls[t.name].classList.toggle("sm-dim", !!names && names.indexOf(t.name)<0); stationEls[t.name].classList.remove("sm-selected"); });
+      lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && i!==catIdx); });
+      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!names && !projects[p].some(function(n){return names.indexOf(n)>=0;})); });
+    }
+    function resetMap(){
+      dimExcept(null,null);
+      info.innerHTML = "<h4>Engineering subway map</h4><p>"+techs.length+" technologies on "+cats.length+" lines, "+projNames.length+" project interchanges.</p><p>Pick a station to see where it was used, or a ◆ hub to see a project's route.</p>";
+    }
+    function selectTech(name){
+      var t = techs.filter(function(x){return x.name===name;})[0]; if(!t) return;
+      var related = [name];
+      techs.forEach(function(x){ if(x.name!==name && x.projects.some(function(p){return t.projects.indexOf(p)>=0;})) related.push(x.name); });
+      dimExcept(related, t.ci);
+      stationEls[name].classList.add("sm-selected");
+      info.innerHTML = '<p class="small" style="margin:0">'+esc(t.cat)+" line</p><h4>"+esc(t.name)+"</h4><p>"+esc(t.desc)+"</p>"+
+        (t.projects.length ? "<p><b>Used in</b></p>"+t.projects.map(caseBtn).join("") : "<p>Listed in skills; no featured project card uses it yet.</p>");
+      wireCase();
+    }
+    function selectProject(p){
+      var names = projects[p]||[];
+      dimExcept(names,null);
+      names.forEach(function(n){ if(stationEls[n]) stationEls[n].classList.add("sm-selected"); });
+      var cs = PORTFOLIO_DATA.caseStudies[p]||{};
+      var route = cs.architecture || names;
+      info.innerHTML = '<p class="small" style="margin:0">Project interchange ◆</p><h4>'+esc(p)+"</h4>"+
+        (cs.problem?"<p>"+esc(cs.problem)+"</p>":"")+
+        '<div class="route">'+route.map(function(r){return "<span>"+esc(r)+"</span>";}).join(" → ")+"</div>"+
+        "<p><b>Technologies:</b> "+names.map(esc).join(", ")+"</p>"+caseBtn(p);
+      wireCase();
+    }
+    var groups = [["All technologies",null],["Programming",[0]],["AI / ML",[4]],["Web & Backend",[1,2,3]],["Cloud & DevOps",[5,6]],["Data & Testing",[7,8]]];
+    var filt = $("#subwayFilters");
+    groups.forEach(function(gr,gi){
+      var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=gr[0]; b.setAttribute("aria-pressed",gi===0?"true":"false");
+      b.addEventListener("click",function(){
+        $$(".chip",filt).forEach(function(c){c.setAttribute("aria-pressed","false");}); b.setAttribute("aria-pressed","true");
+        if(!gr[1]){ resetMap(); return; }
+        var names = techs.filter(function(t){return gr[1].indexOf(t.ci)>=0;}).map(function(t){return t.name;});
+        dimExcept(names,null);
+        lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", gr[1].indexOf(i)<0); });
+        info.innerHTML="<h4>"+esc(gr[0])+"</h4><p>"+names.length+" stations. Pick one to see its projects.</p>";
+      });
+      filt.appendChild(b);
     });
-    if (cat.items.length) showTech(cat.items[0]);
-  }
-  if (techCats && techChips && techDetail) {
-    PORTFOLIO_DATA.techStack.forEach(function (cat) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = cat.category;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", function () { showTechCategory(cat); });
-      techCats.appendChild(b);
+    $("#subwaySearch").addEventListener("input",function(ev){
+      var q=ev.target.value.trim().toLowerCase();
+      if(!q){ resetMap(); return; }
+      var matches=techs.filter(function(t){return t.name.toLowerCase().indexOf(q)>=0;});
+      dimExcept(matches.map(function(t){return t.name;}),null);
+      if(matches.length===1) selectTech(matches[0].name);
+      else info.innerHTML="<h4>Search</h4><p>"+matches.length+" matching station"+(matches.length===1?"":"s")+(matches.length?": "+matches.map(function(t){return esc(t.name);}).join(", "):".")+"</p>";
     });
-    showTechCategory(PORTFOLIO_DATA.techStack[4]); /* AI / ML first */
+    $("#subwayReset").addEventListener("click",function(){ $("#subwaySearch").value=""; resetMap(); });
+    $("#subwayProjectsBtn").addEventListener("click",function(){
+      dimExcept(null,null);
+      info.innerHTML="<h4>Project interchanges ◆</h4>"+projNames.map(caseBtn).join("");
+      wireCase();
+    });
+    var listEl=$("#subwayList");
+    listEl.innerHTML=cats.map(function(c){ return '<div class="panel"><h3>'+esc(c.category)+'</h3><ul class="tags">'+c.items.map(function(it){return "<li>"+esc(it[0])+"</li>";}).join("")+"</ul></div>"; }).join("");
+    $("#subwayListBtn").addEventListener("click",function(){
+      var show=listEl.hidden; listEl.hidden=!show; this.setAttribute("aria-pressed",show?"true":"false");
+    });
+    document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") resetMap(); });
+    resetMap();
   }
 
   /* ---------- Journey timeline ---------- */

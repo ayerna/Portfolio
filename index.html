@@ -427,19 +427,20 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
           <h2>Skills, only what I have actually used.</h2>
         </div>
       </div>
-      <div class="skills-grid">
-        <div class="panel skill-group reveal">
-          <h3>Languages and data</h3>
-          <ul><li>C++</li><li>Python</li><li>SQL</li><li>JavaScript</li><li>TypeScript</li><li>Bash</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Pandas</li></ul>
+<div class="x-panel reveal subway-panel" id="techstack">
+        <div class="subway-controls" role="group" aria-label="Map controls">
+          <div class="subway-filters" id="subwayFilters"></div>
+          <input id="subwaySearch" type="search" placeholder="Search technology" aria-label="Search technology" />
+          <button class="chip" type="button" id="subwayProjectsBtn">View all projects</button>
+          <button class="chip" type="button" id="subwayListBtn" aria-pressed="false">List view</button>
+          <button class="chip" type="button" id="subwayReset">Reset</button>
         </div>
-        <div class="panel skill-group reveal">
-          <h3>AI and ML</h3>
-          <ul><li>LLMs</li><li>Ollama</li><li>Groq API</li><li>LangGraph</li><li>Function calling</li><li>Prompt engineering</li><li>Model evaluation</li><li>PyTorch</li><li>Hugging Face</li><li>LoRA</li><li>scikit-learn</li><li>SHAP</li><li>OpenCV</li></ul>
+        <div class="subway-layout">
+          <div class="subway-scroll" id="subwayScroll"><svg id="subwayMap" viewBox="0 0 1240 800" role="group" aria-label="Engineering subway map of skills"></svg></div>
+          <div class="subway-info" id="subwayInfo" aria-live="polite"></div>
         </div>
-        <div class="panel skill-group reveal">
-          <h3>Web, cloud, and testing</h3>
-          <ul><li>React</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>FastAPI</li><li>REST APIs</li><li>Firebase</li><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>Jenkins</li><li>Ansible</li><li>Traefik</li><li>Prometheus</li><li>Grafana</li><li>Git</li><li>GitHub</li><li>Linux</li><li>pytest</li><li>Vitest</li><li>Postman</li><li>Playwright</li><li>Celonis</li><li>PQL</li></ul>
-        </div>
+        <div class="subway-list" id="subwayList" hidden></div>
+        <p class="small" style="color:var(--muted);margin:.8rem 0 0">Lines are categories, stations are technologies, ◆ hubs are projects. Every connection is a technology actually used in that project. No proficiency percentages.</p>
       </div>
       <div class="two-col" style="margin-top:1rem">
         <div class="panel reveal">
@@ -490,24 +491,6 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   </section>
 
 
-  <section id="techstack" aria-label="Interactive tech stack map">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="kicker">Tech stack map</p>
-          <h2>Pick a technology, see where it was used.</h2>
-          <p>Only tools already listed in the skills section. No invented proficiency percentages.</p>
-        </div>
-      </div>
-      <div class="x-panel reveal">
-        <div class="tech-cats" id="techCats" role="group" aria-label="Technology categories"></div>
-        <div class="tech-layout">
-          <div class="tech-chips" id="techChips" role="group" aria-label="Technologies"></div>
-          <div class="tech-detail" id="techDetail" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="journey" aria-label="Journey timeline">
     <div class="container">

@@ -275,3 +275,41 @@ html[data-theme="light"] .assist-form button{border-color:#161616}
 }
 
 .resume-roles{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+
+/* Engineering subway map */
+.subway-panel{padding:1.2rem}
+.subway-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.subway-filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.subway-controls input{padding:.5rem .8rem;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:.9rem}
+html[data-theme="light"] .subway-controls input{border-color:#161616}
+.subway-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:start}
+.subway-scroll{overflow-x:auto;border:2px solid var(--border);border-radius:16px;background:var(--surface);padding:.4rem}
+html[data-theme="light"] .subway-scroll{border-color:#161616;box-shadow:4px 4px 0 #161616}
+#subwayMap{width:100%;min-width:920px;height:auto;display:block}
+.subway-info{border:2px solid var(--border);border-radius:16px;background:var(--surface);padding:1rem;position:sticky;top:90px}
+html[data-theme="light"] .subway-info{border-color:#161616;box-shadow:4px 4px 0 #161616}
+.subway-info h4{margin:.2rem 0 .4rem;font-size:1.15rem}
+.subway-info p{color:var(--muted);margin:.3rem 0}
+.subway-info .route{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.6rem 0}
+.subway-info .route span{border:1.5px solid var(--border);border-radius:999px;padding:.2rem .55rem;font-size:.8rem;font-weight:600}
+.subway-info button.case-link{font:inherit;font-weight:700;background:none;border:none;border-bottom:2px solid var(--accent);color:var(--text);cursor:pointer;padding:0;margin:.25rem .8rem .25rem 0}
+.sm-line{fill:none;stroke-width:5;stroke-linecap:round;transition:opacity .3s}
+.sm-station{cursor:pointer;transition:opacity .3s}
+.sm-station circle{fill:var(--surface);stroke-width:3.5;transition:r .2s}
+.sm-station:hover circle,.sm-station:focus circle{r:10}
+.sm-station:focus{outline:none}
+.sm-station:focus circle{stroke:var(--accent);stroke-width:5}
+.sm-label{fill:var(--text);font-size:12.5px;font-weight:600}
+.sm-cat{fill:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sm-dim{opacity:.12}
+.sm-selected circle{fill:var(--accent)}
+.sm-hub{cursor:pointer;transition:opacity .3s}
+.sm-hub polygon{fill:var(--surface);stroke:var(--text);stroke-width:2.5}
+.sm-hub:hover polygon,.sm-hub:focus polygon{fill:var(--accent)}
+.sm-hub:focus{outline:none}
+.sm-hub text{fill:var(--text);font-size:11.5px;font-weight:700}
+@keyframes smdraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.sm-draw{stroke-dasharray:1400;animation:smdraw 1.4s ease both}
+.subway-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+@media(max-width:900px){.subway-layout{grid-template-columns:1fr}.subway-info{position:static}.subway-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sm-draw{animation:none;stroke-dasharray:none}.sm-line,.sm-station{transition:none}}
