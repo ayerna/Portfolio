@@ -21,7 +21,12 @@ All editable data lives in `PORTFOLIO_DATA` at the top of `enhancements.js`:
 - **Journey timeline**: edit `timeline` (when, title, detail).
 - **Case studies**: edit `caseStudies`, keyed by exact project title. Missing
   sections are omitted rather than invented.
-- **Assistant answers**: edit `assistRules` keyword lists and responses.
+- **AI assistant**: `api/chat.js` is a Vercel serverless function calling
+  Groq (model `llama-3.1-8b-instant`, override with `GROQ_MODEL`). The key
+  lives in the `GROQ_API_KEY` environment variable on Vercel, never in code.
+  Edit the `PROFILE` text in `api/chat.js` to change what it knows, then
+  redeploy. If the API is down or unconfigured, the panel falls back to the
+  scripted `assistRules` answers in `enhancements.js`.
   It is a scripted, offline helper — no AI model, no API.
 
 Dark/light mode is the original implementation in `index.html`

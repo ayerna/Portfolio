@@ -758,7 +758,7 @@
     });
   }
 
-  /* ---------- Offline portfolio assistant (scripted, not AI) ---------- */
+  /* ---------- AI portfolio assistant (Groq via /api/chat, scripted fallback) ---------- */
   var assistBtn = $("#assistantBtn"), assistPanel = $("#assistantPanel"),
       assistBody = $("#assistBody"), assistForm = $("#assistForm"), assistInput = $("#assistInput");
   var assistStarted = false;
@@ -826,12 +826,34 @@
   function assistAsk(q) {
     assistMsg(esc(q), "user");
     var typing = assistMsg('<span class="typing" aria-label="Typing"><i></i><i></i><i></i></span>', "bot");
-    setTimeout(function () {
-      typing.innerHTML = assistAnswer(q);
+    var finish = function (html) {
+      typing.innerHTML = html;
       var r = typing.querySelector("[data-assist-resume]");
       if (r) r.addEventListener("click", function (ev) { ev.preventDefault(); openResume(); });
       assistBody.scrollTop = assistBody.scrollHeight;
-    }, reduced ? 60 : 650);
+    };
+    /* AI answer from /api/chat (Groq, grounded profile). Any failure
+       falls back to the scripted page answers below. */
+    var done = false;
+    var fallback = function () { if (!done) { done = true; finish(assistAnswer(q)); } };
+    try {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fallback(); }, 15000);
+      fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error("bad status");
+        return res.json();
+      }).then(function (data) {
+        clearTimeout(timer);
+        if (done) return;
+        if (data && data.answer) { done = true; finish(esc(data.answer).replace(/\n/g, "<br>")); }
+        else fallback();
+      }).catch(function () { clearTimeout(timer); fallback(); });
+    } catch (e) { fallback(); }
   }
   function toggleAssistant(open) {
     var willOpen = typeof open === "boolean" ? open : !assistPanel.classList.contains("open");
@@ -839,7 +861,7 @@
     assistBtn.setAttribute("aria-expanded", String(willOpen));
     if (willOpen && !assistStarted) {
       assistStarted = true;
-      assistMsg("Hi, I am a small scripted helper that runs entirely in your browser. No AI model, no server. Ask me about Gladwin's projects, skills, or contact details.", "bot");
+      assistMsg("Hi, I am a small AI assistant that answers from Gladwin's portfolio data. Ask me about his projects, skills, certifications, or contact details.", "bot");
     }
     if (willOpen) setTimeout(function () { assistInput.focus(); }, 60);
   }
