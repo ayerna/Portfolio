@@ -700,7 +700,7 @@
     cats.forEach(function(c,ci){
       var baseY = 62 + ci*92;
       var n = c.items.length;
-      var x0 = 235, x1 = 235 + Math.min(640, 90 + n*62);
+      var x0 = 235, x1 = 235 + Math.min(660, 90 + n*58);
       var lab = el("text",{x:14,y:baseY+4,"class":"sm-cat"},smSvg);
       if(c.category==="Programming Languages"){ var t1=el("tspan",{x:14,dy:"-0.55em"},lab); t1.textContent="Programming"; var t2=el("tspan",{x:14,dy:"1.15em"},lab); t2.textContent="Languages"; }
       else lab.textContent = {"Data Analytics":"Data","Tools & Testing":"Tools / Testing"}[c.category] || c.category;
@@ -734,8 +734,8 @@
     techs.forEach(function(t){
       t.projects.forEach(function(p){
         var a=pos[t.name], b=hubPos[p]; if(!a||!b) return;
-        var mx=(a.x+b.x)/2;
-        var path=el("path",{d:"M"+a.x+" "+a.y+" C"+mx+" "+a.y+" "+mx+" "+b.y+" "+(b.x-16)+" "+b.y,stroke:COLORS[t.ci%COLORS.length],"class":"sm-conn"},smSvg);
+        var bx=900;
+        var path=el("path",{d:"M"+a.x+" "+a.y+" C"+(a.x+120)+" "+a.y+" "+(bx-140)+" "+b.y+" "+bx+" "+b.y+" L"+(b.x-16)+" "+b.y,stroke:COLORS[t.ci%COLORS.length],"class":"sm-conn"},smSvg);
         connEls.push({el:path,tech:t.name,project:p});
       });
     });
@@ -762,10 +762,15 @@
     function applyDim(names, catIdx, proj){
       techs.forEach(function(t){ stationEls[t.name].classList.toggle("sm-dim", !!names && names.indexOf(t.name)<0); stationEls[t.name].classList.remove("sm-selected"); });
       lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && catIdx.indexOf(i)<0); });
-      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!proj && p!==proj && !(names && projects[p].some(function(n){return names.indexOf(n)>=0;}))); });
+      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!proj && p!==proj && !(names && projects[p].some(function(n){return names.indexOf(n)>=0;}))); hubEls[p].classList.toggle("sm-hub-on", p===proj || (!!names && !proj && projects[p].some(function(n){return names.indexOf(n)>=0;}))); });
+      $$(".sm-dot",smSvg).forEach(function(d){ d.remove(); });
       connEls.forEach(function(c){
         var on = !names && !proj ? true : (proj ? c.project===proj : names.indexOf(c.tech)>=0);
         c.el.classList.toggle("sm-conn-on", !!on && (!!names || !!proj));
+        if(on && (!!names || !!proj) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          var dot=el("circle",{r:4,"class":"sm-dot"},smSvg);
+          var am=el("animateMotion",{dur:"2.2s",repeatCount:"indefinite",path:c.el.getAttribute("d")},dot);
+        }
         c.el.classList.toggle("sm-dim", !on);
       });
     }

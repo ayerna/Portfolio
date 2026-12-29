@@ -322,3 +322,5 @@ html[data-theme="light"] .subway-info{border-color:#161616;box-shadow:4px 4px 0 
 .sm-conn{fill:none;stroke-width:1.6;opacity:.16;transition:opacity .3s}.sm-conn-on{opacity:.95;stroke-width:3}.sm-hub polygon{stroke-width:3}
 .subway-controls input{text-align:center}
 .subway-controls input{position:static;transform:none}
+
+.sm-conn{opacity:.05}.sm-conn-on{stroke:var(--accent)!important;opacity:.95;stroke-width:3}.sm-dot{fill:var(--accent);stroke:var(--text);stroke-width:1}.sm-hub-on polygon{fill:var(--accent);stroke-width:4}.sm-label{font-size:12px}
