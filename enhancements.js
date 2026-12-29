@@ -26,8 +26,7 @@
     },
     profile: {
       name: "Gladwin Benjamin",
-      email: "gb5608@srmist.edu.in",
-      phone: "78148 61743",
+      email: "gladwinben.3@gmail.com",
       github: "https://github.com/ayerna",
       linkedin: "https://www.linkedin.com/in/gladwinbenjamin/",
       location: "Chengalpattu, Tamil Nadu"
@@ -603,7 +602,7 @@
     },
     contact: function () {
       var p = PORTFOLIO_DATA.profile;
-      return "Email:    " + p.email + "\nPhone:    " + p.phone + "\nGitHub:   " + p.github +
+      return "Email:    " + p.email + "\nGitHub:   " + p.github +
         "\nLinkedIn: " + p.linkedin + "\nLocation: " + p.location + "\nStatus:   " + PORTFOLIO_DATA.availability.label;
     },
     github: function () {
@@ -793,7 +792,7 @@
       } },
     { keys: ["contact", "email", "reach", "hire", "phone", "linkedin"], answer: function () {
         var p = PORTFOLIO_DATA.profile;
-        return 'Email <a href="mailto:' + p.email + '">' + p.email + '</a>, phone ' + p.phone +
+        return 'Email <a href="mailto:' + p.email + '">' + p.email + '</a>' +
           ', <a href="' + p.linkedin + '" target="_blank" rel="noreferrer">LinkedIn</a>. Status: ' +
           esc(PORTFOLIO_DATA.availability.label) + '. <a href="#contact">Contact section</a>.';
       } },
