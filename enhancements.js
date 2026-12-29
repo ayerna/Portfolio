@@ -689,68 +689,122 @@
     var projNames = Object.keys(projects);
     var NS = "http://www.w3.org/2000/svg";
     function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
-    var stationEls = {}, lineEls = [], hubEls = {};
+    var stationEls = {}, lineEls = [], hubEls = {}, connEls = [], pos = {};
+    /* project hubs: destinations down the right side */
+    var hubPos = {};
+    projNames.forEach(function(p,i){
+      var y = 70 + i*(760/Math.max(1,projNames.length-1));
+      hubPos[p] = {x:1010, y:y};
+    });
+    /* category routes: gentle curves, length adapts to station count */
     cats.forEach(function(c,ci){
-      var y = 48 + ci*72;
-      var lab = el("text",{x:14,y:y+4,"class":"sm-cat"},smSvg); if(c.category==="Programming Languages"){ var t1=el("tspan",{x:14,dy:"-0.55em"},lab); t1.textContent="Programming"; var t2=el("tspan",{x:14,dy:"1.15em"},lab); t2.textContent="Languages"; } else { lab.textContent = {"Data Analytics":"Data","Tools & Testing":"Tools / Testing"}[c.category] || c.category; }
-      var x0=225, x1=1200, n=c.items.length;
-      var path = el("path",{d:"M"+x0+" "+y+" H"+x1,stroke:COLORS[ci%COLORS.length],"class":"sm-line sm-draw"},smSvg);
+      var baseY = 62 + ci*92;
+      var n = c.items.length;
+      var x0 = 235, x1 = 235 + Math.min(640, 90 + n*62);
+      var lab = el("text",{x:14,y:baseY+4,"class":"sm-cat"},smSvg);
+      if(c.category==="Programming Languages"){ var t1=el("tspan",{x:14,dy:"-0.55em"},lab); t1.textContent="Programming"; var t2=el("tspan",{x:14,dy:"1.15em"},lab); t2.textContent="Languages"; }
+      else lab.textContent = {"Data Analytics":"Data","Tools & Testing":"Tools / Testing"}[c.category] || c.category;
+      var pts = c.items.map(function(it,i){
+        var x = n===1 ? x0+80 : x0 + (x1-x0)*i/(n-1);
+        var y = baseY + Math.sin(i*1.15 + ci)*17;
+        pos[it[0]] = {x:x,y:y};
+        return {x:x,y:y};
+      });
+      var d = "M"+(x0-28)+" "+baseY;
+      pts.forEach(function(p,i){
+        if(i===0) d += " Q"+(p.x-30)+" "+p.y+" "+p.x+" "+p.y;
+        else { var prev=pts[i-1]; d += " Q"+((prev.x+p.x)/2)+" "+prev.y+" "+p.x+" "+p.y; }
+      });
+      d += " Q"+(x1+34)+" "+baseY+" "+(x1+58)+" "+baseY;
+      var path = el("path",{d:d,stroke:COLORS[ci%COLORS.length],"class":"sm-line sm-draw"},smSvg);
       lineEls.push(path);
       c.items.forEach(function(it,i){
-        var x = n===1 ? (x0+x1)/2 : x0 + (x1-x0)*i/(n-1);
+        var p = pts[i];
         var g = el("g",{"class":"sm-station",tabindex:"0",role:"button","aria-label":it[0]+", "+c.category},smSvg);
-        el("circle",{cx:x,cy:y,r:7.5,stroke:COLORS[ci%COLORS.length]},g);
-        var tx = el("text",{x:x,y:(i%2? y+26 : y-16),"text-anchor": i===0?"start":(i===n-1?"end":"middle"),"class":"sm-label"},g);
+        el("circle",{cx:p.x,cy:p.y,r:8,stroke:COLORS[ci%COLORS.length]},g);
+        var above = i%2===0;
+        var tx = el("text",{x:p.x,y:above? p.y-17 : p.y+29,"text-anchor":"middle","class":"sm-label"},g);
         tx.textContent = it[0];
         stationEls[it[0]] = g;
         g.addEventListener("click",function(){ selectTech(it[0]); });
         g.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectTech(it[0]);} });
       });
     });
+    /* connectors: each technology curves to the projects it was used in */
+    techs.forEach(function(t){
+      t.projects.forEach(function(p){
+        var a=pos[t.name], b=hubPos[p]; if(!a||!b) return;
+        var mx=(a.x+b.x)/2;
+        var path=el("path",{d:"M"+a.x+" "+a.y+" C"+mx+" "+a.y+" "+mx+" "+b.y+" "+(b.x-16)+" "+b.y,stroke:COLORS[t.ci%COLORS.length],"class":"sm-conn"},smSvg);
+        connEls.push({el:path,tech:t.name,project:p});
+      });
+    });
+    /* hubs drawn last, on top */
+    projNames.forEach(function(p){
+      var h=hubPos[p];
+      var g=el("g",{"class":"sm-hub",tabindex:"0",role:"button","aria-label":"Project "+p},smSvg);
+      el("polygon",{points:h.x+","+(h.y-16)+" "+(h.x+16)+","+h.y+" "+h.x+","+(h.y+16)+" "+(h.x-16)+","+h.y},g);
+      var words=p.replace(" with Human Approval","").replace(" using Vision Language Models","").replace(": Vitest, Postman, Playwright"," Testing").split(" ");
+      var lines=[], cur="";
+      words.forEach(function(w){ if((cur+" "+w).trim().length>20){lines.push(cur.trim());cur=w;} else cur+=" "+w; });
+      if(cur.trim()) lines.push(cur.trim());
+      lines.slice(0,3).forEach(function(ln,i){
+        var tx=el("text",{x:h.x+24,y:h.y+4+(i-(Math.min(lines.length,3)-1)/2)*15},g);
+        tx.textContent=ln;
+      });
+      hubEls[p]=g;
+      g.addEventListener("click",function(){ selectProject(p); });
+      g.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectProject(p);} });
+    });
     var info = $("#subwayInfo");
     function caseBtn(p){ return '<button type="button" class="case-link" data-case="'+esc(p)+'">Case study: '+esc(p)+'</button>'; }
     function wireCase(){ $$("[data-case]",info).forEach(function(a){ a.addEventListener("click",function(){ openCaseStudy(a.getAttribute("data-case")); }); }); }
-    function dimExcept(names, catIdx){
+    function applyDim(names, catIdx, proj){
       techs.forEach(function(t){ stationEls[t.name].classList.toggle("sm-dim", !!names && names.indexOf(t.name)<0); stationEls[t.name].classList.remove("sm-selected"); });
-      lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && i!==catIdx); });
+      lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && catIdx.indexOf(i)<0); });
+      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!proj && p!==proj && !(names && projects[p].some(function(n){return names.indexOf(n)>=0;}))); });
+      connEls.forEach(function(c){
+        var on = !names && !proj ? true : (proj ? c.project===proj : names.indexOf(c.tech)>=0);
+        c.el.classList.toggle("sm-conn-on", !!on && (!!names || !!proj));
+        c.el.classList.toggle("sm-dim", !on);
+      });
     }
     function resetMap(){
-      dimExcept(null,null);
-      info.innerHTML = "<h4>Engineering subway map</h4><p>"+techs.length+" technologies on "+cats.length+" lines. Pick a station to see where it was used.</p>";
+      applyDim(null,null,null);
+      info.innerHTML = "<h4>Engineering subway map</h4><p>"+techs.length+" technologies on "+cats.length+" lines, connecting to "+projNames.length+" project destinations ◆. Pick a station or a project hub.</p>";
     }
     function selectTech(name){
       var t = techs.filter(function(x){return x.name===name;})[0]; if(!t) return;
-      var related = [name];
+      var related=[name];
       techs.forEach(function(x){ if(x.name!==name && x.projects.some(function(p){return t.projects.indexOf(p)>=0;})) related.push(x.name); });
-      dimExcept(related, t.ci);
+      applyDim(related,[t.ci],null);
       stationEls[name].classList.add("sm-selected");
       info.innerHTML = '<p class="small" style="margin:0">'+esc(t.cat)+" line</p><h4>"+esc(t.name)+"</h4><p>"+esc(t.desc)+"</p>"+
-        (t.projects.length ? "<p><b>Used in</b></p>"+t.projects.map(caseBtn).join("") : "<p>Listed in skills; no featured project card uses it yet.</p>");
+        (t.projects.length ? "<p><b>Connects to</b></p>"+t.projects.map(caseBtn).join("") : "<p>Listed in skills; no featured project card uses it yet.</p>");
       wireCase();
     }
     function selectProject(p){
-      var names = projects[p]||[];
-      dimExcept(names,null);
+      var names=projects[p]||[];
+      applyDim(names,null,p);
       names.forEach(function(n){ if(stationEls[n]) stationEls[n].classList.add("sm-selected"); });
-      var cs = PORTFOLIO_DATA.caseStudies[p]||{};
-      var route = cs.architecture || names;
-      info.innerHTML = '<p class="small" style="margin:0">Project interchange ◆</p><h4>'+esc(p)+"</h4>"+
+      var cs=PORTFOLIO_DATA.caseStudies[p]||{};
+      var route=cs.architecture||names;
+      info.innerHTML='<p class="small" style="margin:0">Project destination ◆</p><h4>'+esc(p)+"</h4>"+
         (cs.problem?"<p>"+esc(cs.problem)+"</p>":"")+
         '<div class="route">'+route.map(function(r){return "<span>"+esc(r)+"</span>";}).join(" → ")+"</div>"+
         "<p><b>Technologies:</b> "+names.map(esc).join(", ")+"</p>"+caseBtn(p);
       wireCase();
     }
-    var groups = [["All technologies",null],["Programming",[0]],["AI / ML",[4]],["Web & Backend",[1,2,3]],["Cloud & DevOps",[5,6]],["Data & Testing",[7,8]]];
-    var filt = $("#subwayFilters");
+    var groups=[["All technologies",null],["Programming",[0]],["AI / ML",[4]],["Web & Backend",[1,2,3]],["Cloud & DevOps",[5,6]],["Data & Testing",[7,8]]];
+    var filt=$("#subwayFilters");
     groups.forEach(function(gr,gi){
       var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=gr[0]; b.setAttribute("aria-pressed",gi===0?"true":"false");
       b.addEventListener("click",function(){
         $$(".chip",filt).forEach(function(c){c.setAttribute("aria-pressed","false");}); b.setAttribute("aria-pressed","true");
         if(!gr[1]){ resetMap(); return; }
-        var names = techs.filter(function(t){return gr[1].indexOf(t.ci)>=0;}).map(function(t){return t.name;});
-        dimExcept(names,null);
-        lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", gr[1].indexOf(i)<0); });
-        info.innerHTML="<h4>"+esc(gr[0])+"</h4><p>"+names.length+" stations. Pick one to see its projects.</p>";
+        var names=techs.filter(function(t){return gr[1].indexOf(t.ci)>=0;}).map(function(t){return t.name;});
+        applyDim(names,gr[1],null);
+        info.innerHTML="<h4>"+esc(gr[0])+"</h4><p>"+names.length+" stations. Pick one to see its project connections.</p>";
       });
       filt.appendChild(b);
     });
@@ -758,7 +812,7 @@
       var q=ev.target.value.trim().toLowerCase();
       if(!q){ resetMap(); return; }
       var matches=techs.filter(function(t){return t.name.toLowerCase().indexOf(q)>=0;});
-      dimExcept(matches.map(function(t){return t.name;}),null);
+      applyDim(matches.map(function(t){return t.name;}),null,null);
       if(matches.length===1) selectTech(matches[0].name);
       else info.innerHTML="<h4>Search</h4><p>"+matches.length+" matching station"+(matches.length===1?"":"s")+(matches.length?": "+matches.map(function(t){return esc(t.name);}).join(", "):".")+"</p>";
     });
