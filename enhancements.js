@@ -759,13 +759,13 @@
     var info = $("#subwayInfo");
     function caseBtn(p){ return '<button type="button" class="case-link" data-case="'+esc(p)+'">Case study: '+esc(p)+'</button>'; }
     function wireCase(){ $$("[data-case]",info).forEach(function(a){ a.addEventListener("click",function(){ openCaseStudy(a.getAttribute("data-case")); }); }); }
-    function applyDim(names, catIdx, proj){
+    function applyDim(names, catIdx, proj, directTech){
       techs.forEach(function(t){ stationEls[t.name].classList.toggle("sm-dim", !!names && names.indexOf(t.name)<0); stationEls[t.name].classList.remove("sm-selected"); });
       lineEls.forEach(function(l,i){ l.classList.toggle("sm-dim", catIdx!=null && catIdx.indexOf(i)<0); });
-      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!proj && p!==proj && !(names && projects[p].some(function(n){return names.indexOf(n)>=0;}))); hubEls[p].classList.toggle("sm-hub-on", p===proj || (!!names && !proj && projects[p].some(function(n){return names.indexOf(n)>=0;}))); });
+      projNames.forEach(function(p){ hubEls[p].classList.toggle("sm-dim", !!proj && p!==proj && !(names && projects[p].some(function(n){return names.indexOf(n)>=0;}))); hubEls[p].classList.toggle("sm-hub-on", p===proj || (!!directTech && projects[p].indexOf(directTech)>=0)); });
       $$(".sm-dot",smSvg).forEach(function(d){ d.remove(); });
       connEls.forEach(function(c){
-        var on = !names && !proj ? true : (proj ? c.project===proj : names.indexOf(c.tech)>=0);
+        var on = !names && !proj ? true : (proj ? c.project===proj : (directTech ? c.tech===directTech : names.indexOf(c.tech)>=0));
         c.el.classList.toggle("sm-conn-on", !!on && (!!names || !!proj));
         if(on && (!!names || !!proj) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
           var dot=el("circle",{r:4,"class":"sm-dot"},smSvg);
@@ -782,7 +782,7 @@
       var t = techs.filter(function(x){return x.name===name;})[0]; if(!t) return;
       var related=[name];
       techs.forEach(function(x){ if(x.name!==name && x.projects.some(function(p){return t.projects.indexOf(p)>=0;})) related.push(x.name); });
-      applyDim(related,[t.ci],null);
+      applyDim(related,[t.ci],null,name);
       stationEls[name].classList.add("sm-selected");
       info.innerHTML = '<p class="small" style="margin:0">'+esc(t.cat)+" line</p><h4>"+esc(t.name)+"</h4><p>"+esc(t.desc)+"</p>"+
         (t.projects.length ? "<p><b>Connects to</b></p>"+t.projects.map(caseBtn).join("") : "<p>Listed in skills; no featured project card uses it yet.</p>");
