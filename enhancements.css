@@ -341,3 +341,4 @@ html[data-theme="light"] .subway-info{border-color:#161616;box-shadow:4px 4px 0 
   html[data-theme="light"] .mob-projects{border-color:#161616}
   body{overflow-x:hidden}
 }
+@media(max-width:820px){.subway-scroll{display:block}.subway-mobile{display:none!important}}
