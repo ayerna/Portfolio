@@ -62,14 +62,14 @@ html[data-theme="light"] .btn-primary{border:2px solid #161616;box-shadow:3px 3p
 .btn-ghost{border-color:var(--border);background:var(--surface);color:var(--text)}
 .btn-sm{padding:.55rem .95rem;font-size:.85rem}
 .hero{padding:4.5rem 0 3rem}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,340px);grid-template-areas:"eyebrow portrait" "title portrait" "lead portrait" "cta portrait";column-gap:clamp(2rem,5vw,4rem);align-items:start;margin-bottom:2.4rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,340px);grid-template-areas:"eyebrow resume" "title portrait" "lead portrait";column-gap:clamp(2rem,5vw,4rem);align-items:start;margin-bottom:2.4rem}
 .eyebrow{grid-area:eyebrow;margin:0 0 .9rem;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:.5rem;vertical-align:middle}
 h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.03em;margin-top:0}
 h1{grid-area:title;font-size:clamp(2.5rem,4.7vw,3.9rem);margin-bottom:1.1rem;max-width:17ch}
 h1 .hl{background:var(--accent);color:var(--accent-ink);padding:0 .18em;border-radius:.12em;white-space:nowrap}
 .hero p.lead{grid-area:lead;max-width:58ch;color:var(--muted);font-size:1.12rem;margin:0 0 1.6rem}
-.hero-cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:0}
+.hero-resume{grid-area:resume;justify-self:end;align-self:start}.portrait{grid-row:2/4}.hero-cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:0}
 .portrait{grid-area:portrait;position:relative;margin:0;justify-self:end;align-self:center;width:100%;max-width:340px;transform:rotate(2deg);transition:transform .25s ease}
 .portrait:hover{transform:rotate(0)}
 .portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:var(--accent);border-radius:28px}
@@ -155,7 +155,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}.portrait{transition:none}}
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "portrait" "lead" "cta"}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "resume" "portrait" "lead"}
   .portrait{justify-self:center;width:min(320px,88vw);margin:.3rem 0 1.7rem;transform:rotate(1.5deg)}
 }
 @media (max-width:860px){
@@ -201,6 +201,7 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
       <div class="hero-grid">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to internships and entry-level roles, graduating 2027</p>
         <h1>Software, cloud, and <span class="hl">AI engineering</span> that holds up under checks.</h1>
+        <button class="btn btn-primary hero-resume" type="button" data-open-resume>Resume</button>
         <figure class="portrait">
           <span class="portrait-badge" aria-hidden="true">GB</span>
           <div class="portrait-frame">
@@ -209,13 +210,6 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
           </div>
         </figure>
         <p class="lead">I am Gladwin Benjamin, a final-year B.Tech Computer Science and Engineering student (Software Engineering) at SRMIST. I build AI features, full-stack applications, and cloud systems, and I verify them against written expected results before I call them done: rule checks behind LLM output, API and browser tests, and static analysis.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#work">See my work</a>
-          <a class="btn btn-ghost" href="mailto:gladwinben.3@gmail.com">gladwinben.3@gmail.com</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gladwinbenjamin/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <button class="btn btn-ghost" id="copyEmail" type="button" data-tooltip="Copy email address">Copy email</button>
-          <button class="btn btn-ghost" type="button" data-open-resume>Resume</button>
-        </div>
       </div>
       <ul class="stats" aria-label="Highlights">
         <li class="stat"><b>9.27 / 10</b><span>CGPA, B.Tech CSE (Software Engineering)</span></li>
@@ -231,19 +225,18 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
       <div class="section-head reveal">
         <div>
           <p class="kicker">Featured project</p>
-          <h2>Newest: an agent that proposes, checks verify, a human decides.</h2>
+          <h2>Agent proposes. Checks verify. Human decides.</h2>
         </div>
       </div>
       <article class="featured reveal">
         <div>
           <span class="badge">Latest, Nov 2026</span>
           <h3>Incident Triage Agent with Human Approval</h3>
-          <p>An end-to-end triage agent for synthetic vessel and equipment maintenance incidents. The agent searches past incidents, drafts a structured triage proposal, and a deterministic rule check plus an LLM critic verify it before a human approves or rejects it in the UI. Zero auto-approval: every decision is stored with the proposal, so every decision is auditable.</p>
+          <p>Triages maintenance incidents: searches past cases, drafts a proposal, rule check and LLM critic verify it, a human approves. Zero auto-approval, every decision auditable.</p>
           <ul class="checks">
-            <li>Real function calling: tool definitions sent to Groq (gpt-oss-20b), results fed back into the loop</li>
-            <li>Framework-free agent loop plus a LangGraph version of the same loop</li>
-            <li>38/38 pytest passing, including a live Groq test and a transaction rollback test; 1/1 Playwright end-to-end flow</li>
-            <li>PostgreSQL with a single JOIN list query, Alembic migrations, JWT sign-in, feature branches merged on GitHub</li>
+            <li>Real Groq function calling in the agent loop</li>
+            <li>Framework-free loop plus LangGraph version</li>
+            <li>38/38 pytest, 1/1 Playwright</li>
           </ul>
           <div class="card-links" style="margin-top:1.2rem">
             <a href="https://github.com/ayerna/triage-agent" target="_blank" rel="noreferrer">View source code</a>
@@ -255,12 +248,12 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         <aside class="featured-side" aria-label="How triage works">
           <h4>How it works</h4>
           <ol class="flow">
-            <li><b>1</b><span>File an incident, stored as Open.</span></li>
-            <li><b>2</b><span>Run Triage: the agent searches past incidents and reads the best matches.</span></li>
-            <li><b>3</b><span>Proposal validated as JSON, then rule-checked (safety incidents are at least High) and critic-reviewed.</span></li>
-            <li><b>4</b><span>A human approves or rejects. Decision and status change land in one transaction.</span></li>
+            <li><b>1</b><span>File incident.</span></li>
+            <li><b>2</b><span>Agent searches past incidents.</span></li>
+            <li><b>3</b><span>Rules and critic verify proposal.</span></li>
+            <li><b>4</b><span>Human approves or rejects.</span></li>
           </ol>
-          <p style="color:var(--muted);font-size:.88rem;margin:1rem 0 0">All 15 seed incidents are synthetic demo data, labelled as synthetic in the repo. No real company data.</p>
+          <p style="color:var(--muted);font-size:.88rem;margin:1rem 0 0">15 synthetic seed incidents, labelled as such.</p>
         </aside>
       </article>
 
@@ -557,6 +550,8 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
           <a class="btn btn-primary" href="mailto:gladwinben.3@gmail.com">Get in touch</a>
           <a class="btn btn-ghost" href="https://github.com/ayerna" target="_blank" rel="noreferrer">GitHub: ayerna</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/gladwinbenjamin/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:gladwinben.3@gmail.com">gladwinben.3@gmail.com</a>
+          <button class="btn btn-ghost" id="copyEmail" type="button" data-tooltip="Copy email address">Copy email</button>
         </div>
       </div>
     </div>
