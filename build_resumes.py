@@ -88,7 +88,7 @@ def build(fname, role, summary, skills, projects, certs=CERTS_ALL, achieve=ACHIE
     doc.addPageTemplates([PageTemplate(id="main", frames=[frame])])
     s = [Paragraph("GLADWIN BENJAMIN", name),
          Paragraph(role, role_line),
-         Paragraph("gladwinindia@gmail.com | 7814861743 | linkedin.com/in/gladwinbenjamin | github.com/ayerna | portfoliogladwin.vercel.app", contact),
+         Paragraph("gladwinindia@gmail.com | 9779777880 | linkedin.com/in/gladwinbenjamin | github.com/ayerna | portfoliogladwin.vercel.app", contact),
          Spacer(1, 4), HRFlowable(width="100%", thickness=0.8, color=NAVY),
          Paragraph("SUMMARY", head), Paragraph(summary, body),
          Paragraph("EDUCATION", head)]
