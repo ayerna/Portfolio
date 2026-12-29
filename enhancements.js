@@ -236,7 +236,7 @@
         });
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
-    ["work", "achievements", "skills", "terminal", "github", "techstack", "journey", "education", "contact"].forEach(function (id) {
+    ["work", "achievements", "skills", "terminal", "techstack", "journey", "education", "contact"].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) navIO.observe(s);
     });
@@ -476,7 +476,6 @@
     { label: "Go to Education and About", hint: "Section", run: function () { goTo("education"); } },
     { label: "Go to Contact", hint: "Section", run: function () { goTo("contact"); } },
     { label: "Open Terminal", hint: "Interactive", run: function () { goTo("terminal"); setTimeout(function () { var i = $("#termInput"); if (i) i.focus({ preventScroll: true }); }, 450); } },
-    { label: "Open GitHub Dashboard", hint: "Section", run: function () { goTo("github"); } },
     { label: "Open Tech Stack Map", hint: "Section", run: function () { goTo("techstack"); } },
     { label: "Open Journey Timeline", hint: "Section", run: function () { goTo("journey"); } },
     { label: "View Resume", hint: "Resume", run: openResume },
@@ -606,8 +605,7 @@
         "\nLinkedIn: " + p.linkedin + "\nLocation: " + p.location + "\nStatus:   " + PORTFOLIO_DATA.availability.label;
     },
     github: function () {
-      goTo("github");
-      return 'GitHub: <a href="' + PORTFOLIO_DATA.profile.github + '" target="_blank" rel="noreferrer">github.com/ayerna</a> (dashboard below, manually maintained, not live).';
+      return 'GitHub: <a href="' + PORTFOLIO_DATA.profile.github + '" target="_blank" rel="noreferrer">github.com/ayerna</a>.';
     },
     resume: function () {
       openResume();
@@ -675,21 +673,6 @@
     $(".terminal").addEventListener("click", function (ev) {
       if (ev.target.tagName !== "A") termInput.focus();
     });
-  }
-
-  /* ---------- GitHub dashboard (manual local data, no API) ---------- */
-  var repoGrid = $("#repoGrid");
-  if (repoGrid) {
-    repoGrid.innerHTML = PORTFOLIO_DATA.repos.map(function (r) {
-      return '<article class="repo-card"><h4><a href="' + esc(r.url) + '" target="_blank" rel="noreferrer">' + esc(r.name) + "</a></h4>" +
-        "<p>" + esc(r.desc) + '</p><ul class="tags">' +
-        r.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></article>";
-    }).join("");
-    var setStat = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
-    setStat("ghRepos", PORTFOLIO_DATA.repos.length);
-    setStat("ghProjects", projectCards().length);
-    setStat("ghCerts", $$(".cert li").length);
-    setStat("ghAchieve", $$(".achieve li").length);
   }
 
   /* ---------- Interactive tech stack map ---------- */
@@ -788,7 +771,7 @@
         return "B.Tech Computer Science and Engineering (Software Engineering) at SRMIST, Kattankulathur, expected 2027, CGPA 9.27/10. Schooling at Rhema International School, Punjab. <a href=\"#education\">Education section</a>.";
       } },
     { keys: ["github", "repo", "code", "source"], answer: function () {
-        return 'GitHub is <a href="' + PORTFOLIO_DATA.profile.github + '" target="_blank" rel="noreferrer">github.com/ayerna</a>. The <a href="#github">dashboard on this page</a> lists the main repositories (manually maintained, not live).';
+        return 'GitHub is <a href="' + PORTFOLIO_DATA.profile.github + '" target="_blank" rel="noreferrer">github.com/ayerna</a>. Projects are in Selected Work on this page.';
       } },
     { keys: ["contact", "email", "reach", "hire", "phone", "linkedin"], answer: function () {
         var p = PORTFOLIO_DATA.profile;
