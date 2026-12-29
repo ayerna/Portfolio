@@ -106,9 +106,13 @@
       ]},
       { category: "DevOps", items: [
         ["Docker", "Containerising apps for consistent runs anywhere.", ["Incident Triage Agent with Human Approval", "Self-Healing Cloud Infrastructure", "Multi-Tenant DevOps Pipeline"]],
-        ["Kubernetes", "Container orchestration.", ["Multi-Tenant DevOps Pipeline"]],
-        ["Terraform", "Infrastructure as code.", ["Self-Healing Cloud Infrastructure", "Multi-Tenant DevOps Pipeline"]],
+        ["Kubernetes", "Running containerised workloads.", ["Multi-Tenant DevOps Pipeline"]],
+        ["Terraform", "Infrastructure as code.", ["Multi-Tenant DevOps Pipeline", "Self-Healing Cloud Infrastructure"]],
         ["Jenkins", "CI/CD automation.", ["Multi-Tenant DevOps Pipeline"]],
+        ["Ansible", "Automating deployment configuration.", ["Multi-Tenant DevOps Pipeline"]],
+        ["Traefik", "Routing traffic to containerised services.", ["Multi-Tenant DevOps Pipeline"]],
+        ["Prometheus", "Metrics collection for service health.", ["Multi-Tenant DevOps Pipeline"]],
+        ["Grafana", "Dashboards for latency, errors, and health.", ["Multi-Tenant DevOps Pipeline"]],
         ["Linux", "Servers, shell, and system administration basics.", ["Self-Healing Cloud Infrastructure"]]
       ]},
       { category: "Data Analytics", items: [
@@ -153,7 +157,7 @@
         problem: "Orders were arriving late and nobody could see where the Order-to-Cash process actually lost time.",
         architecture: ["19,953 orders (event log)", "Celonis process model", "PQL analysis", "Root-cause findings", "Business case"],
         results: "64% on-time delivery against an 80% target. 11.82M euros in annual late-delivery cost, with 5.17M euros shown recoverable. Root cause: a 33-day pre-production wait and systematic overpromising.",
-        decisions: ["Guide: Dr G Senthil Kumar", "Knowledge Models used for reusable process definitions"]
+        decisions: ["Knowledge Models used for reusable process definitions", "Case study now extended into the major project with a new dataset"]
       },
       "SkillBridge Testing: Vitest, Postman, Playwright": {
         problem: "One platform, three layers to verify: units, API routes, and real browser flows, without ever sending a real OTP or writing to the database.",
@@ -172,7 +176,7 @@
         architecture: ["Private room + join code", "Trivia question", "Correct answer triggers attack", "Firebase real-time sync", "Profiles and leaderboards"]
       },
       "Multi-Tenant DevOps Pipeline": {
-        architecture: ["Code push", "Jenkins build", "Image to ECR", "Terraform infrastructure", "Kubernetes deploy on AWS"]
+        architecture: ["Code push", "Jenkins CI build", "Image to ECR", "Terraform infrastructure", "Kubernetes workloads", "Ansible config + Traefik routing", "Prometheus + Grafana monitoring"]
       },
       "Self-Healing Cloud Infrastructure": {
         architecture: ["Failure detection", "Automatic service restore", "Less manual intervention"]
@@ -588,7 +592,7 @@
     experience: function () {
       return $$(".achieve li").map(function (li) {
         return li.querySelector(".yr").textContent.trim() + "  " + li.querySelector("b").textContent.trim();
-      }).join("\n") + "\nIndustry project: Renault (RNTBCI) vehicle diagnostics. Major project: WoodCorp Celonis, guide Dr G Senthil Kumar.";
+      }).join("\n") + "\nIndustry project: Renault (RNTBCI) vehicle diagnostics. Major project extends the WoodCorp Celonis case study with a new dataset, guide Dr G Senthil Kumar.";
     },
     education: function () {
       return $$(".edu li").map(function (li) {
