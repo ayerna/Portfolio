@@ -116,7 +116,7 @@ html[data-theme="light"] .card{border:2px solid #161616;box-shadow:4px 4px 0 #16
 .card h3{font-size:1.2rem;margin-bottom:.5rem}
 .card p{color:var(--muted);margin:0 0 .9rem;font-size:.96rem;flex:1}
 .card .meta{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
-.highlights{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.45rem;flex:1}.highlights li{color:var(--muted);font-size:.95rem;line-height:1.45;padding-left:1.05rem;position:relative}.highlights li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:700}.card .tags{margin-top:auto}.card{gap:.15rem}.case-btn{margin:.2rem 0 .8rem}.card .meta{min-height:2.5em;display:flex;align-items:flex-start}.card h3{min-height:2.4em;line-height:1.2;margin:0 0 .7rem}.card .highlights{margin-top:0}.card{gap:0}.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
+.highlights{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.45rem;flex:1}.highlights li{color:var(--muted);font-size:.95rem;line-height:1.45;padding-left:1.05rem;position:relative}.highlights li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:700}.card .tags{margin-top:auto}.card{gap:.15rem}.case-btn{margin:.2rem 0 .8rem}.card .meta{min-height:2.5em;display:flex;align-items:flex-start}.card h3{min-height:2.4em;line-height:1.2;margin:0 0 .7rem}.card .highlights{margin-top:0}.card{gap:0}.featured-side{display:flex;flex-direction:column}.flow-diagram{width:100%;height:auto;flex:1}.fd-box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.fd-accent{stroke:var(--accent);stroke-width:2}.fd-t{fill:var(--text);font-size:16px;font-weight:700}.fd-s{fill:var(--muted);font-size:12.5px}.fd-line{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#arr)}.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
 .tags li{font-size:.78rem;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:.25rem .6rem;color:var(--muted);background:var(--bg-soft)}
 .card-links{display:flex;flex-wrap:wrap;gap:.5rem}
 .card-links a{font-weight:700;font-size:.9rem;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
@@ -249,13 +249,22 @@ footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
         </div>
         <aside class="featured-side" aria-label="How triage works">
           <h4>How it works</h4>
-          <ol class="flow">
-            <li><b>1</b><span>File incident.</span></li>
-            <li><b>2</b><span>Agent searches past incidents.</span></li>
-            <li><b>3</b><span>Rules and critic verify proposal.</span></li>
-            <li><b>4</b><span>Human approves or rejects.</span></li>
-          </ol>
-          <p style="color:var(--muted);font-size:.88rem;margin:1rem 0 0">15 synthetic seed incidents, labelled as such.</p>
+          <svg class="flow-diagram" viewBox="0 0 360 430" role="img" aria-label="Incident filed, agent searches past incidents, rules and critic verify, human approves or rejects, decision stored">
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+            <g font-family="inherit" text-anchor="middle">
+              <rect x="70" y="8" width="220" height="52" rx="14" class="fd-box"/><text x="180" y="32" class="fd-t">Incident filed</text><text x="180" y="50" class="fd-s">status: Open</text>
+              <line x1="180" y1="60" x2="180" y2="84" class="fd-line"/>
+              <rect x="40" y="88" width="280" height="58" rx="14" class="fd-box fd-accent"/><text x="180" y="112" class="fd-t">Agent searches history</text><text x="180" y="132" class="fd-s">Groq function calling</text>
+              <line x1="180" y1="146" x2="180" y2="170" class="fd-line"/>
+              <rect x="40" y="174" width="280" height="58" rx="14" class="fd-box"/><text x="180" y="198" class="fd-t">Proposal drafted</text><text x="180" y="218" class="fd-s">structured JSON</text>
+              <path d="M120 232 L120 258 M240 232 L240 258" class="fd-line"/>
+              <rect x="18" y="262" width="150" height="54" rx="14" class="fd-box"/><text x="93" y="286" class="fd-t">Rule check</text><text x="93" y="304" class="fd-s">deterministic</text>
+              <rect x="192" y="262" width="150" height="54" rx="14" class="fd-box"/><text x="267" y="286" class="fd-t">LLM critic</text><text x="267" y="304" class="fd-s">reviews proposal</text>
+              <path d="M93 316 L93 338 L160 338 M267 316 L267 338 L200 338 M180 338 L180 356" class="fd-line"/>
+              <polygon points="180,358 280,388 180,418 80,388" class="fd-box fd-accent"/><text x="180" y="384" class="fd-t">Human decides</text><text x="180" y="402" class="fd-s">approve / reject</text>
+            </g>
+          </svg>
+          <p style="color:var(--muted);font-size:.88rem;margin:.6rem 0 0;text-align:center">Zero auto-approval · decision stored in one transaction · 15 synthetic seed incidents</p>
         </aside>
       </article>
 
