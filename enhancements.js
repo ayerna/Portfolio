@@ -692,8 +692,8 @@
     var stationEls = {}, lineEls = [], hubEls = {};
     cats.forEach(function(c,ci){
       var y = 48 + ci*72;
-      var lab = el("text",{x:14,y:y+4,"class":"sm-cat"},smSvg); lab.textContent = c.category;
-      var x0=190, x1=1200, n=c.items.length;
+      var lab = el("text",{x:14,y:y+4,"class":"sm-cat"},smSvg); lab.textContent = {"Programming Languages":"Programming","Data Analytics":"Data","Tools & Testing":"Tools / Testing"}[c.category] || c.category;
+      var x0=225, x1=1200, n=c.items.length;
       var path = el("path",{d:"M"+x0+" "+y+" H"+x1,stroke:COLORS[ci%COLORS.length],"class":"sm-line sm-draw"},smSvg);
       lineEls.push(path);
       c.items.forEach(function(it,i){
