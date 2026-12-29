@@ -692,7 +692,7 @@
     var stationEls = {}, lineEls = [], hubEls = {};
     cats.forEach(function(c,ci){
       var y = 48 + ci*72;
-      var lab = el("text",{x:14,y:y+4,"class":"sm-cat"},smSvg); lab.textContent = {"Programming Languages":"Programming","Data Analytics":"Data","Tools & Testing":"Tools / Testing"}[c.category] || c.category;
+      var lab = el("text",{x:14,y:y+4,"class":"sm-cat"},smSvg); if(c.category==="Programming Languages"){ var t1=el("tspan",{x:14,dy:"-0.55em"},lab); t1.textContent="Programming"; var t2=el("tspan",{x:14,dy:"1.15em"},lab); t2.textContent="Languages"; } else { lab.textContent = {"Data Analytics":"Data","Tools & Testing":"Tools / Testing"}[c.category] || c.category; }
       var x0=225, x1=1200, n=c.items.length;
       var path = el("path",{d:"M"+x0+" "+y+" H"+x1,stroke:COLORS[ci%COLORS.length],"class":"sm-line sm-draw"},smSvg);
       lineEls.push(path);
