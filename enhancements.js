@@ -73,7 +73,7 @@
         ["Node.js", "JavaScript runtime for APIs and services.", ["SkillBridge"]],
         ["Express.js", "Minimal Node.js web framework for REST APIs.", []],
         ["FastAPI", "Typed, fast Python APIs.", ["Incident Triage Agent with Human Approval"]],
-        ["REST APIs", "Designing and testing HTTP APIs.", ["Incident Triage Agent with Human Approval", "SkillBridge Testing: Vitest, Postman, Playwright"]],
+        ["REST APIs", "Designing and testing HTTP APIs.", ["Incident Triage Agent with Human Approval", "SkillBridge"]],
         ["Firebase", "Auth, Firestore database, and real-time sync.", ["SkillBridge", "Ameesha Battle"]],
         ["SendGrid", "Transactional email and OTP delivery.", ["SkillBridge"]]
       ]},
@@ -123,10 +123,10 @@
         ["Git", "Version control with feature branches.", ["Incident Triage Agent with Human Approval", "SkillBridge"]],
         ["GitHub", "Code hosting, reviews, and collaboration.", ["SkillBridge", "Incident Triage Agent with Human Approval"]],
         ["pytest", "Python testing, including live API and rollback tests.", ["Incident Triage Agent with Human Approval"]],
-        ["Vitest", "Fast unit testing for JavaScript and TypeScript.", ["SkillBridge Testing: Vitest, Postman, Playwright"]],
-        ["Postman", "API testing with assertions on status codes and JSON.", ["SkillBridge Testing: Vitest, Postman, Playwright"]],
-        ["Playwright", "End-to-end browser testing.", ["Incident Triage Agent with Human Approval", "SkillBridge Testing: Vitest, Postman, Playwright"]],
-        ["SonarQube", "Static analysis and code quality triage.", ["SkillBridge Testing: Vitest, Postman, Playwright"]]
+        ["Vitest", "Fast unit testing for JavaScript and TypeScript.", ["SkillBridge"]],
+        ["Postman", "API testing with assertions on status codes and JSON.", ["SkillBridge"]],
+        ["Playwright", "End-to-end browser testing.", ["Incident Triage Agent with Human Approval", "SkillBridge"]],
+        ["SonarQube", "Static analysis and code quality triage.", ["SkillBridge"]]
       ]}
     ],
     /* Case-study detail beyond the card text. Only facts already
