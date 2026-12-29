@@ -823,6 +823,41 @@
     });
     $("#subwayReset").addEventListener("click",function(){ $("#subwaySearch").value=""; resetMap(); });
     document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") resetMap(); });
+
+    /* Mobile vertical explorer, same data */
+    var mob=$("#subwayMobile");
+    if(mob){
+      var mobHtml='<div class="mob-projects"><h4>Projects ◆</h4><div class="mob-chips">'+projNames.map(function(p){return '<button type="button" class="chip mob-proj" data-proj="'+esc(p)+'">'+esc(p)+'</button>';}).join("")+'</div><div class="mob-detail" id="mobProjDetail"></div></div>';
+      mobHtml+=cats.map(function(c,ci){
+        return '<details class="mob-cat"'+(ci===0?" open":"")+'><summary><span class="mob-dot" style="background:'+COLORS[ci%COLORS.length]+'"></span>'+esc(c.category)+'</summary><div class="mob-chips">'+
+          c.items.map(function(it){return '<button type="button" class="chip mob-tech" data-tech="'+esc(it[0])+'">'+esc(it[0])+'</button>';}).join("")+
+          '</div><div class="mob-detail" data-detail="'+ci+'"></div></details>';
+      }).join("");
+      mob.innerHTML=mobHtml;
+      function mobCase(scope){ $$("[data-case]",scope).forEach(function(a){ a.addEventListener("click",function(){ openCaseStudy(a.getAttribute("data-case")); }); }); }
+      $$(".mob-tech",mob).forEach(function(b){
+        b.addEventListener("click",function(){
+          var name=b.getAttribute("data-tech");
+          var t=techs.filter(function(x){return x.name===name;})[0];
+          $$(".mob-tech",mob).forEach(function(x){x.classList.toggle("mob-on",x===b);});
+          $$(".mob-detail",mob).forEach(function(d){d.innerHTML="";});
+          var d=mob.querySelector('[data-detail="'+t.ci+'"]');
+          d.innerHTML="<h4>"+esc(t.name)+"</h4><p>"+esc(t.desc)+"</p>"+(t.projects.length?t.projects.map(caseBtn).join(""):"<p>No featured project card uses it yet.</p>");
+          mobCase(d); selectTech(name);
+        });
+      });
+      $$(".mob-proj",mob).forEach(function(b){
+        b.addEventListener("click",function(){
+          var p=b.getAttribute("data-proj"); var names=projects[p]||[];
+          $$(".mob-proj",mob).forEach(function(x){x.classList.toggle("mob-on",x===b);});
+          $$(".mob-tech",mob).forEach(function(x){x.classList.toggle("mob-on",names.indexOf(x.getAttribute("data-tech"))>=0);});
+          var cs=PORTFOLIO_DATA.caseStudies[p]||{};
+          var d=$("#mobProjDetail");
+          d.innerHTML="<h4>"+esc(p)+"</h4>"+(cs.problem?"<p>"+esc(cs.problem)+"</p>":"")+"<p><b>Technologies:</b> "+names.map(esc).join(", ")+"</p>"+caseBtn(p);
+          mobCase(d); selectProject(p);
+        });
+      });
+    }
     resetMap();
   }
 
