@@ -20,6 +20,12 @@ transaction with rollback. React and TypeScript frontend, JWT auth.
 38/38 pytest cases pass, plus a live model test and a Playwright flow.
 
 Other projects:
+- Sketch-to-Island: procedural 3D web toy, live at sketch-to-island.vercel.app,
+  source at github.com/ayerna/sketch-to-island. Draw a coastline and mountains
+  and the sketch rises from the sea as a living 3D island (village, lighthouse,
+  waterfall, five biomes, weather cycle, dawn-to-night sky, click-to-plant,
+  flythrough, postcard export). One self-contained HTML file, Three.js inlined,
+  no build step.
 - Renault RNTBCI Hybrid LLM Diagnostics: 30,600 battery sensor records at 1 Hz,
   30-second windows, 9 features per window, deterministic thresholds decide the
   fault, a local Llama 3 model explains it. 9/9 rule-engine cases pass.

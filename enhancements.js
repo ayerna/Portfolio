@@ -32,6 +32,7 @@
       location: "Chengalpattu, Tamil Nadu"
     },
     repos: [
+      { name: "sketch-to-island", url: "https://github.com/ayerna/sketch-to-island", desc: "Draw an island, watch it come alive: a sketch becomes a procedural 3D island with biomes, weather, and a dawn-to-night sky. Live at sketch-to-island.vercel.app.", tags: ["Three.js", "JavaScript", "WebGL", "Procedural Generation"] },
       { name: "triage-agent", url: "https://github.com/ayerna/triage-agent", desc: "Incident Triage Agent with human approval: function calling, rule checks, LLM critic, audit trail.", tags: ["Python", "FastAPI", "PostgreSQL", "LangGraph"] },
       { name: "RNTBCI-POC-5-demo", url: "https://github.com/ayerna/RNTBCI-POC-5-demo", desc: "Hybrid LLM framework for EV battery diagnostics, built for the Renault (RNTBCI) industry project.", tags: ["Python", "Pandas", "Ollama", "LLMs"] },
       { name: "SkillBridge", url: "https://github.com/ayerna/SkillBridge", desc: "Peer-to-peer skill exchange platform with Firebase auth, SendGrid OTP, and an admin dashboard.", tags: ["Next.js", "React", "Firebase"] },
@@ -52,13 +53,14 @@
       { when: "Sep 2026", title: "Celonis Process Intelligence Rising Star", detail: "Business track recognition from Celonis, alongside the WoodCorp Order-to-Cash process mining project." },
       { when: "Oct 2026", title: "Rank 1, AWS Jam Journey on Cloud Security", detail: "Hands-on cloud security challenge at SRMIST School of Computing, with AWS resource persons." },
       { when: "Nov 2026", title: "Incident Triage Agent", detail: "Newest build: an agent that proposes, deterministic checks and an LLM critic verify, and a human decides. 38/38 pytest passing." },
+      { when: "Dec 2026", title: "Sketch-to-Island", detail: "Newest deployed build: draw an island and it rises from the sea as a living 3D world, with biomes, weather, and a dawn-to-night sky. Live at sketch-to-island.vercel.app." },
       { when: "2027", title: "B.Tech graduation (expected)", detail: "B.Tech Computer Science and Engineering, Software Engineering, SRMIST Kattankulathur. CGPA 9.27/10." }
     ],
     techStack: [
       { category: "Programming Languages", items: [
         ["C++", "Systems and competitive-style problem solving. Gladwin's strongest coding-round language.", []],
         ["Python", "AI pipelines, APIs, data work, and automation.", ["Incident Triage Agent with Human Approval", "Hybrid LLM Framework for Vehicle Diagnostics", "Diabetes Risk Predictor", "YouTube Downloader"]],
-        ["JavaScript", "Browser apps, games, and full-stack features.", ["Rooftops Between", "SkillBridge", "Ameesha Battle", "Lesson Creation Tool"]],
+        ["JavaScript", "Browser apps, games, and full-stack features.", ["Sketch-to-Island", "Rooftops Between", "SkillBridge", "Ameesha Battle", "Lesson Creation Tool"]],
         ["TypeScript", "Typed frontend code for larger React apps.", ["Incident Triage Agent with Human Approval"]],
         ["SQL", "Relational queries and data modelling.", ["Lesson Creation Tool", "Incident Triage Agent with Human Approval"]],
         ["Bash", "Shell scripting on Linux.", ["Self-Healing Cloud Infrastructure"]]
@@ -66,7 +68,7 @@
       { category: "Frontend", items: [
         ["React", "Component-based user interfaces.", ["Incident Triage Agent with Human Approval", "SkillBridge"]],
         ["Next.js", "Full-stack React framework with routing and server features.", ["SkillBridge"]],
-        ["Three.js", "3D graphics in the browser with WebGL.", ["Rooftops Between"]],
+        ["Three.js", "3D graphics in the browser with WebGL.", ["Sketch-to-Island", "Rooftops Between"]],
         ["Streamlit", "Fast data and ML demo apps in Python.", ["Diabetes Risk Predictor"]]
       ]},
       { category: "Backend", items: [
@@ -132,6 +134,12 @@
     /* Case-study detail beyond the card text. Only facts already
        stated on this page; missing sections are omitted. */
     caseStudies: {
+      "Sketch-to-Island": {
+        problem: "Most portfolio projects need explaining before they impress. The goal: a deployed piece anyone understands in five seconds, technical or not, with real engineering underneath.",
+        architecture: ["Draw land and mountains", "Sketch becomes a heightmap", "Procedural terrain, forest, village", "Animated water and sky", "Biomes, weather, dawn to night", "Share link or save a postcard"],
+        decisions: ["One self-contained HTML file, Three.js inlined, no build step", "Deterministic seeding, so switching biomes keeps the same forest, village, and island name", "Depth-aware water shader with shoreline foam fed by the heightmap", "Instancing and adaptive quality so it stays smooth on phones", "Sketch, biome, and time of day encoded in the URL hash for sharing"],
+        results: "Live at sketch-to-island.vercel.app, source at github.com/ayerna/sketch-to-island. Built iteratively in phases: core island, world richness (village, lighthouse, waterfall), atmosphere (weather, volcano, aurora), then features (click-to-plant, flythrough, ambient sound)."
+      },
       "Incident Triage Agent with Human Approval": {
         problem: "Maintenance incident triage is slow and inconsistent, and letting an LLM decide alone is unsafe. The design goal: the agent proposes, deterministic checks verify, a human decides.",
         objectives: ["Search past incidents before proposing", "Validate every proposal before a human sees it", "Zero auto-approval, with an auditable decision record"],
@@ -901,7 +909,7 @@
         return "Main areas: Python, C++, JavaScript/TypeScript, React and Next.js, FastAPI, PostgreSQL and Firebase, AWS and Docker, LLMs with rule checks, and Celonis process mining. <a href=\"#skills\">See skills</a> or the <a href=\"#techstack\">tech stack map</a>.";
       } },
     { keys: ["project", "built", "work", "portfolio"], answer: function () {
-        return "Featured: the Incident Triage Agent (agent proposes, checks verify, human decides). Also SkillBridge, the Renault hybrid LLM diagnostics, WoodCorp Celonis process mining, Rooftops Between, and Ameesha Battle. <a href=\"#work\">Browse projects</a> — each card has a case study.";
+        return "Featured: the Incident Triage Agent (agent proposes, checks verify, human decides). Also Sketch-to-Island (draw an island, watch it come alive in 3D, live at sketch-to-island.vercel.app), SkillBridge, the Renault hybrid LLM diagnostics, WoodCorp Celonis process mining, Rooftops Between, and Ameesha Battle. <a href=\"#work\">Browse projects</a> — each card has a case study.";
       } },
     { keys: ["certif", "aws", "sap", "celonis"], answer: function () {
         return $$(".cert li").map(function (li) {
